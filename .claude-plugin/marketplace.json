@@ -1,0 +1,18 @@
+{
+  "name": "etsy-seller-kit",
+  "owner": {
+    "name": "Harmonis"
+  },
+  "metadata": {
+    "description": "Kumpulan skill untuk seller Etsy produk digital ilustrasi custom.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "etsy-seller-kit",
+      "source": "./plugins/etsy-seller-kit",
+      "description": "Kumpulan skill untuk seller Etsy: formula judul listing. Skill lain menyusul.",
+      "version": "1.0.0"
+    }
+  ]
+}
