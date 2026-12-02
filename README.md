@@ -1,12 +1,12 @@
-# Etsy Seller Kit
+# Etsy Plugin (etsy-seller-kit)
 
-Kumpulan skill Claude untuk seller Etsy produk digital ilustrasi custom (PFP, VTuber, PNGtuber, emote).
+Kumpulan skill Claude untuk seller Etsy produk digital ilustrasi: PFP, model VTuber, PNGtuber, emote, karakter TTRPG, sticker, clipart, printable, dan sejenisnya. Dibuat oleh Arunika Studio.
 
 ## Isi paket
 
 | Skill | Fungsi |
 |---|---|
-| formula-judul-etsy | Menyusun judul listing dengan formula 3 blok dan bank keyword dari judul best seller |
+| formula-judul-etsy | Menyusun judul listing dengan formula 3 blok, bank keyword, dan rotasi antar listing |
 
 ## Cara pasang
 
@@ -20,6 +20,55 @@ Di Claude Code, jalankan `/plugin marketplace add arunikastudio-ui/etsy-seller-k
 
 Buka **Customize > Plugins**, lalu klik **Update** pada marketplace ini.
 
+## Cara memakai
+
+Ketik perintah ini di chat, lalu sebutkan produknya:
+
+```
+/etsy-seller-kit:formula-judul-etsy buatkan judul untuk custom emotes
+```
+
+Anda juga bisa menulis biasa, misalnya "bikin judul etsy untuk sticker kawaii". Claude akan langsung membuat:
+
+- bank keyword untuk produk Anda,
+- 4 judul listing (atau sesuai jumlah yang Anda sebut),
+- tabel cek yang memastikan semua aturan terpenuhi.
+
+Anda tidak wajib menyiapkan judul best seller. Tapi kalau Anda menempelkan 3 sampai 5 judul best seller dari niche yang sama, kata kuncinya akan ikut dipakai supaya hasilnya lebih tajam.
+
+## Formula judul
+
+```
+[Blok 1: ±3 kata], [Blok 2: ±3 kata], [Blok 3: ±3 kata + for target]
+```
+
+- **Blok 1:** kata personalisasi + gaya + nama produk, misalnya *Custom Anime PFP*.
+- **Blok 2:** sinonim produk, format, atau fitur.
+- **Blok 3:** detail, lalu wajib diakhiri **for** target pembeli, misalnya *for Gift* atau *for VTuber Debut*.
+- Pemisah antar blok: koma atau `|`.
+
+## Aturan utama
+
+**Boleh**
+- Singkatan kapital seperti DnD, TTRPG, OC, PFP, berapa pun jumlahnya.
+- Nama merek atau gaya yang tidak terlalu besar, seperti DnD, JoJo Style, Genshin, Hololive Style.
+- Kata yang mirip atau seakar, seperti Emote dan Emotes, atau Stream dan Streamer.
+
+**Dilarang**
+- Kata yang persis sama muncul 2× dalam satu judul.
+- Kata yang persis sama di Blok 1 antar listing dalam satu niche.
+- Target "for" yang sama antar listing.
+- Lisensi yang sangat terkenal, seperti One Piece, Marvel, Disney, Pokemon.
+- Nama orang nyata yang terkenal, termasuk talent VTuber.
+- Klaim resmi (Official, Licensed), kata konten dewasa, info harga atau diskon, kata promosi (Best Seller), status toko (Commission Open), dan emoji.
+- Simbol `$ ^ ` °`, karakter `% : &` lebih dari sekali, dan tanda pisah atau garis miring sebagai pemisah.
+- Judul lebih dari 140 karakter.
+
+## Tips
+
+Kalau Anda memperbaiki judul listing yang sudah laris, ubah sesedikit mungkin, lalu pantau Etsy Stats selama 2 sampai 4 minggu setelahnya.
+
 ## Catatan versi
 
+- **2.0.0**: aturan judul diperbarui. Judul best seller tidak wajib lagi, bank keyword dan judul langsung diberikan dalam satu jawaban, default 4 listing, Blok 1 antar listing tidak boleh memakai kata yang persis sama, pemisah `|` boleh dipakai, nama merek yang tidak terlalu besar boleh dipakai, ada daftar kata yang dilarang, dan script cek diperbarui. Plugin kini mencakup semua produk digital ilustrasi.
 - **1.0.0**: rilis pertama, berisi formula-judul-etsy.

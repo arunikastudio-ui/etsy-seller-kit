@@ -1,9 +1,16 @@
 {
   "name": "etsy-seller-kit",
-  "version": "1.0.0",
-  "description": "Kumpulan skill untuk seller Etsy produk digital ilustrasi custom: formula judul listing. Skill lain menyusul.",
+  "version": "2.0.0",
+  "description": "Skill untuk seller Etsy produk digital ilustrasi: formula judul listing dengan 3 blok, bank keyword, dan rotasi antar listing.",
   "author": {
     "name": "Arunika Studio"
   },
-  "keywords": ["etsy", "judul listing", "seo etsy", "bahasa indonesia"]
+  "keywords": [
+    "etsy",
+    "judul listing",
+    "seo etsy",
+    "produk digital",
+    "ilustrasi",
+    "bahasa indonesia"
+  ]
 }
