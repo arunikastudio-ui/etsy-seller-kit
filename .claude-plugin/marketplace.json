@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Kumpulan skill untuk seller Etsy produk digital ilustrasi.",
-    "version": "2.1.0"
+    "version": "2.2.0"
   },
   "plugins": [
     {
       "name": "etsy-seller-kit",
       "source": "./plugins/etsy-seller-kit",
       "description": "Skill untuk seller Etsy produk digital ilustrasi: formula judul listing dengan 3 blok, bank keyword, dan rotasi antar listing.",
-      "version": "2.1.0"
+      "version": "2.2.0"
     }
   ]
 }
