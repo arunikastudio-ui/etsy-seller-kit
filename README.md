@@ -53,11 +53,14 @@ Anda tidak wajib menyiapkan judul best seller. Tapi kalau Anda menempelkan 3 sam
 - Singkatan kapital seperti DnD, TTRPG, OC, PFP, berapa pun jumlahnya.
 - Nama merek atau gaya yang tidak terlalu besar, seperti DnD, JoJo Style, Genshin, Hololive Style.
 - Kata yang mirip atau seakar, seperti Emote dan Emotes, atau Stream dan Streamer.
+- Kata fisik seperti Figure, Miniature, Poster, atau Keychain, asal produknya file dan judul memuat penjelas seperti STL, Printable, atau PNG.
 
 **Dilarang**
 - Kata yang persis sama muncul 2× dalam satu judul.
 - Kata yang persis sama di Blok 1 antar listing dalam satu niche.
 - Target "for" yang sama antar listing.
+- Blok 1 yang tidak menyebut jenis produk, misalnya *Digital Brand Mascot* untuk produk 3D.
+- Blok 2 antar listing yang hanya beda satu kata, misalnya *Custom VRoid Avatar* dan *Custom VRoid Model*.
 - Lisensi yang sangat terkenal, seperti One Piece, Marvel, Disney, Pokemon.
 - Nama orang nyata yang terkenal, termasuk talent VTuber.
 - Klaim resmi (Official, Licensed), kata konten dewasa, info harga atau diskon, kata promosi (Best Seller), status toko (Commission Open), dan emoji.
@@ -70,5 +73,6 @@ Kalau Anda memperbaiki judul listing yang sudah laris, ubah sesedikit mungkin, l
 
 ## Catatan versi
 
+- **2.1.0**: produk dibagi menjadi khusus streaming (emotes, VTuber, PNGtuber, VRoid) dan universal (PFP, 3D modeling, 3D sculpting, clipart). Produk universal menyebar target "for" ke pasar yang berbeda. Blok 1 wajib memuat penanda jenis produk. Kata fisik hanya boleh untuk produk file dengan penjelas. Blok 2 antar listing tidak boleh hanya beda satu kata, dan script cek ikut memeriksanya. Contoh baru untuk PFP, VRoid, 3D modeling, dan 3D sculpting.
 - **2.0.0**: aturan judul diperbarui. Judul best seller tidak wajib lagi, bank keyword dan judul langsung diberikan dalam satu jawaban, default 4 listing, Blok 1 antar listing tidak boleh memakai kata yang persis sama, pemisah `|` boleh dipakai, nama merek yang tidak terlalu besar boleh dipakai, ada daftar kata yang dilarang, dan script cek diperbarui. Plugin kini mencakup semua produk digital ilustrasi.
 - **1.0.0**: rilis pertama, berisi formula-judul-etsy.

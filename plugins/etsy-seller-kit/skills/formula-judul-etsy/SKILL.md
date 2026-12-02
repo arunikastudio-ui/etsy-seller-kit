@@ -23,11 +23,29 @@ Selain itu, pakai yang sudah disebut pengguna dan isi sendiri yang belum:
 
 Langsung kerjakan tanpa bertanya lagi, kecuali produknya benar-benar tidak jelas.
 
+### Pahami konteks produk: khusus streaming atau universal
+
+Konteks produk menentukan ke mana target "for" diarahkan.
+
+- **Produk khusus streaming:** emotes, VTuber (Live2D maupun VRoid), PNGtuber, overlay, panel, alert, stream badge. Target "for" mengarah ke streaming dan sejenisnya: Twitch, YouTube, Discord, Kick, VTuber Debut, Streamer, VTube Studio, VSeeFace, Warudo, VNyan, VRChat.
+- **Produk universal:** misalnya PFP, ilustrasi karakter, 3D modelling, 3D sculpting, clipart. Jangan otomatis mengarahkannya ke streaming. Seller biasanya membuat banyak listing untuk satu produk, jadi **sebar target "for" ke pasar yang berbeda**: satu listing, satu pasar. Dengan begitu SEO-nya menjangkau banyak kelompok pembeli sekaligus.
+- Jelajahi sendiri pasar yang relevan untuk produk itu, jangan berhenti di contoh. Contoh pemetaan pasar:
+
+| Produk | Pasar dan target "for" |
+|---|---|
+| PFP | media sosial (Instagram, TikTok), Discord, pasangan (Anniversary Gift), pemain TTRPG, gamer, hadiah |
+| 3D modelling | VRChat dan social VR, game dev indie (Unity, Unreal), hadiah, maskot brand atau usaha kecil, animasi |
+| 3D sculpting | pemain DnD dan tabletop RPG, Dungeon Master, 3D printing, kolektor, hadiah dari foto |
+
+- Kalau pengguna belum tahu target pasarnya, petakan pilihan pasar beserta target "for"-nya, lalu tanyakan mana yang sesuai dengan hasil kerjanya.
+
 ## Langkah 2: Susun bank keyword
 
 Kumpulkan kata per kelompok, lalu buat variasi tiap konsep: kata yang berbeda tapi maknanya sama. Setiap variasi menangkap pembeli yang mengetik kata berbeda. Kalau ada judul best seller, cari **keyword unik** dari tiap judul, yaitu kata andalan yang tidak dimiliki listing lain.
 
 Semua keyword harus **relevan dengan produk**. Jangan memasukkan kata dari niche lain hanya untuk memancing pencarian.
+
+Tabel di bawah hanya contoh bentuk. Untuk setiap produk, **jelajahi sendiri** kosakata yang dipakai pembeli di niche itu: sinonim nama produk, software atau platform, format file, fitur teknis, gaya, dan pasar pembeli. Contoh untuk 3D: Blender, Low Poly, CGI, VRM, FBX, Rigged, Full Body, STL, Print Ready. Tetap pilih kata yang benar-benar menggambarkan produk.
 
 Contoh untuk Custom VTuber Model:
 
@@ -48,6 +66,8 @@ Tampilkan bank keyword dan judul jadi **dalam satu jawaban**. Pengguna bisa menc
 ```
 
 - **Blok 1 (pembuka):** kata personalisasi + gaya + nama produk. Contoh: *Custom Anime PFP*. Ini bagian terpenting, karena Etsy menyarankan ciri utama ditaruh di depan dan di HP hanya sekitar 40 karakter awal yang terlihat. Dalam satu niche, Blok 1 setiap listing tidak boleh memakai kata yang persis sama (lihat aturan rotasi di Langkah 4). Pakai variasi teks yang berbeda di tiap listing, misalnya Emotes, Emote, Emoji, Stickers.
+  - **Blok 1 wajib menyebut produknya sendiri**, termasuk penanda jenis produknya. Kata gaya, platform, atau kata benda umum saja tidak cukup kalau bisa terbaca sebagai produk lain. Contoh: *Kawaii Anime VTuber* untuk produk VRoid terbaca sebagai VTuber umum (bisa Live2D). *Personalized Game Character* atau *Digital Brand Mascot* untuk produk 3D bisa terbaca sebagai ilustrasi 2D.
+  - Kalau penanda utama (misalnya *3D*) sudah dipakai di Blok 1 satu listing, pakai penanda lain yang juga dicari pembeli di listing lainnya. Untuk 3D: *Low Poly*, *Blender*, *CGI*, *VRM*, *Rigged*. Contoh: *Personalized Low Poly Character*, *Digital CGI Mascot*, *Kawaii 3D Rigged Mascot*. Kalau perlu, pindahkan penanda dari Blok 1 satu listing ke Blok 2 atau Blok 3-nya, supaya bisa dipakai di Blok 1 listing yang kekurangan.
 - **Blok 2:** sinonim produk, format, atau fitur. Contoh: *OC Commission*, *Animated Twitch Asset*, *Rigged Live2D Anime Model*.
 - **Blok 3:** detail lalu **for** siapa atau untuk apa. Blok ini **wajib** diakhiri target "for", supaya listing **mengerucut** ke satu target pembeli atau kegunaan yang spesifik. Contoh: *for Twitch Channel*, *for VTuber Debut*, *for Gift*, *for Streamer*.
 
@@ -77,6 +97,16 @@ Singkatan berhuruf kapital seperti DnD, TTRPG, RPG, OC, PFP, dan PNG boleh dipak
 - [ ] **Nama merek, franchise, atau gaya yang tidak terlalu besar boleh dipakai**, misalnya *DnD*, *JoJo Style*, *Genshin*, *Hololive Style*, atau *Ghibli Style*. Jangan menghapus atau mengganti kata ini tanpa bertanya, dan tidak perlu memberi peringatan risiko. Nama merek dihitung seperti kata lain dalam aturan kata dobel dan rotasi Blok 1.
   - Tulis dengan ejaan yang umum dicari pembeli, misalnya *DnD* dan *JoJo*.
   - Kalau berguna, campurkan dengan istilah umum (*TTRPG*, *RPG*, *Fantasy*, *Anime Style*) supaya judul tetap menjangkau pencarian di luar nama merek.
+- [ ] **Hindari kata yang terkesan barang fisik untuk produk digital**, seperti *Figure*, *Figurine*, *Statue*, *Doll*, *Plush*, *Keychain*, *Poster*, *Print*, atau *T-Shirt*, karena pembeli bisa mengira produknya dikirim secara fisik. Pakai kata yang jelas digital, misalnya *Mascot*, *Rig*, *Avatar*, *Model*. Pengecualiannya untuk produk berupa **file yang akan diproduksi sendiri oleh pembeli**: kata fisik itu justru dicari pembeli, jadi boleh dipakai asal judul memuat penjelas bahwa produknya file.
+
+| Produk file | Kata fisik yang boleh | Penjelas yang wajib ada |
+|---|---|---|
+| File 3D printing | Figure, Figurine, Miniature, Bust, Statue | STL, STL File, for 3D Printing, Print Ready |
+| Printable wall art | Print, Poster, Wall Art | Printable, Digital Download |
+| Sticker siap cetak | Sticker Sheet, Die Cut Sticker | Printable, PNG, Print and Cut, for Cricut |
+| Desain merchandise (akrilik, keychain, standee, pin) | Keychain, Acrylic Charm, Standee, Pin | Design File, PNG, Print File |
+| Desain kaos dan sublimasi | T-Shirt, Shirt, Mug | PNG, SVG, Sublimation Design |
+| File laser cut | Ornament, Sign | SVG, Laser Cut File, Glowforge |
 
 ### Dilarang di judul
 
@@ -99,6 +129,8 @@ Berlaku untuk listing dalam **niche yang sama**. Kalau niche-nya berbeda, aturan
 - [ ] **Tidak ada kata yang persis sama di Blok 1 antar listing.** Setiap kata di Blok 1 (semua kata sebelum pemisah pertama, koma atau `|`) hanya boleh dipakai di Blok 1 satu listing. Ini berlaku untuk semua kata di Blok 1: kata pembuka, nama produk, gaya, merek, dan nama platform. Kata yang hurufnya berbeda tetap boleh, misalnya *Emotes* di listing 1 dan *Emote* di listing 2, atau *Custom* dan *Customizable*. Kata yang sudah dipakai di Blok 1 satu listing tetap boleh muncul di Blok 2 atau Blok 3 listing lain.
 - [ ] **Target "for" setiap listing harus berbeda**, supaya tiap listing mengerucut ke pembeli atau kegunaan yang berbeda.
 - [ ] Usahakan setiap listing menonjolkan keyword unik yang berbeda, supaya tiap listing menjangkau pencarian yang berbeda.
+- [ ] **Blok 2 antar listing tidak boleh hanya beda satu kata.** Contoh salah: *Custom VRoid Avatar* di satu listing dan *Custom VRoid Model* di listing lain. Pakai pola itu di satu listing saja, lalu ganti Blok 2 listing lainnya dengan frasa yang strukturnya berbeda tapi tetap relevan dan menyebut produk, misalnya *3D VRoid Character* atau *VRoid Character Design*.
+- [ ] **Hindari Blok 2 yang terlalu umum atau lemah**, seperti *Unique VRoid Design* atau *Made to Order VRoid Commission*. Kata seperti *Unique* atau *Made to Order* tidak menambah keyword produk yang dicari pembeli. Pilih kata produk, format, atau fitur yang nyata: *3D Character*, *VRM Avatar*, *Rigged Model*, *Full Body*.
 
 ## Langkah 5: Cek otomatis
 
@@ -139,9 +171,14 @@ semua = [(i, k) for i, b in enumerate(b1) for k in b]
 print("Blok 1:", [blok1(s) for s in judul])
 print("Kata sama di Blok 1 antar listing:",
       sorted({a for (i, a) in semua for (j, b) in semua if i < j and a == b}) or "-")
+blok2 = lambda s: (re.split(r"[,|]", s) + [""])[1].strip()
+b2 = [blok2(s).lower().split() for s in judul]
+mirip = [(blok2(judul[i]), blok2(judul[j])) for i in range(len(b2)) for j in range(i + 1, len(b2))
+         if len(b2[i]) == len(b2[j]) >= 2 and len(set(b2[i]) ^ set(b2[j])) == 2]
+print("Blok 2 antar listing hanya beda satu kata:", mirip or "-")
 ```
 
-Setiap temuan harus diperbaiki sebelum hasil diserahkan. Script hanya menangkap kata dilarang yang umum, jadi nama orang nyata dan lisensi besar lain tetap diperiksa manual.
+Setiap temuan harus diperbaiki sebelum hasil diserahkan, termasuk Blok 2 yang hanya beda satu kata. Script hanya menangkap kata dilarang yang umum, jadi nama orang nyata dan lisensi besar lain tetap diperiksa manual.
 
 ## Langkah 6: Sajikan hasil
 
@@ -164,13 +201,37 @@ Kalau pengguna memperbaiki judul listing yang sudah laris, sarankan perubahan se
 1. Custom Twitch Emotes, Animated Chibi Sticker, Cute Emoji Pack for Streamers (75)
 2. Personalized Chibi Emote, Animated Twitch Asset, Kawaii Sticker Set for VTuber Debut (84)
 3. Digital Kawaii Stickers, Animated Discord Emotes, Cute Emoji Pack for Gift (74)
-4. Hand Drawn Discord Emoji, Animated Kawaii Sticker, Cute Emotes for YouTube Channel (82)
+4. Hand Drawn Discord Emoji, Kawaii Reaction Sticker, Cute Emotes for YouTube Channel (82)
 
 **Custom DnD Character**
 1. Custom DnD Character, Fantasy Portrait Commission, TTRPG OC Art for Tabletop Campaign (85)
 2. Personalized RPG Portrait, DnD Adventurer Illustration, OC Commission for Game Master (85)
 3. Digital TTRPG Illustration, Custom DnD Portrait, Anime Adventurer Art for Gift (78)
 4. Hand Drawn OC Commission, DnD Fantasy Character, Chibi Adventurer Art for Discord Server (88)
+
+**Custom PFP** (produk universal, target disebar ke pasar berbeda)
+1. Custom Anime PFP, Character Portrait Commission, Digital Avatar for Instagram and TikTok (88)
+2. Personalized Matching Icons, Couple Anime Portrait, Cartoon PFP for Anniversary Gift (84)
+3. Hand Drawn Profile Picture, DnD Adventurer Portrait, Fantasy OC Icon for Tabletop RPG (85)
+4. Digital Gamer Avatar, Anime Profile Icon, Chibi OC Drawing for Discord Server (77)
+
+**Custom VRoid Model** (produk khusus streaming)
+1. Custom VRoid Model, 3D Stream Avatar, Anime Character Commission for VTuber Debut (81)
+2. Personalized Anime Avatar, VRoid Studio Commission, 3D VTuber Model for VSeeFace and Warudo (91)
+3. Original VRM Character, Custom VRoid Avatar, Rigged 3D Model for VRChat (71)
+4. Kawaii 3D Rigged Mascot, VRoid Character Design, Full Body VRM Avatar for Twitch and YouTube (92)
+
+**Custom 3D Modeling** (produk universal)
+1. Custom 3D Model, Blender Character Commission, Rigged Avatar for VRChat (71)
+2. Personalized Low Poly Character, Stylized 3D Game Asset, Rigged Mesh for Unity and Unreal (89)
+3. Original Blender Avatar, Anime 3D Character, Full Body Rigged Model for Gift (76)
+4. Digital CGI Mascot, Custom 3D Brand Character, Animation Ready Model for Small Business (87)
+
+**Custom 3D Sculpting** (file untuk 3D printing)
+1. Custom DnD Miniature, Fantasy Character Sculpt, STL File for 3D Printing (72)
+2. Personalized RPG Hero Sculpt, Tabletop Miniature STL, Print Ready Model for Dungeon Master (90)
+3. Original Anime Figure, Custom 3D Sculpt STL, Resin Print Model for Collector (76)
+4. Digital Portrait Bust, 3D Character Sculpting From Photo, STL File for Gift (75)
 
 **Kawaii Clipart (produk digital non-custom)**
 1. Kawaii Animal Clipart, Digital Sticker PNG, Cute Kids Illustration for Scrapbooking (83)
@@ -183,4 +244,7 @@ Di setiap niche, tidak ada kata yang persis sama di Blok 1 antar listing. Kata s
 **Contoh salah:**
 - *Custom Twitch Emotes, …* dan *Personalized Chibi Emotes, …* dalam satu niche: kata "Emotes" persis sama di Blok 1 kedua listing.
 - *Custom Twitch Emote, Custom Chibi Emote for Gift*: kata "Custom" dan "Emote" muncul 2× dalam satu judul.
+- *Kawaii Anime VTuber, …* untuk produk VRoid, atau *Digital Brand Mascot, …* untuk produk 3D: Blok 1 tidak memuat penanda jenis produk.
+- *Kawaii 3D Rigged Figure, …* untuk model 3D digital: *Figure* terkesan barang fisik dan judulnya tidak memuat penjelas file seperti *STL*.
+- *Custom VRoid Avatar* dan *Custom VRoid Model* sebagai Blok 2 dua listing: hanya beda satu kata.
 - *Custom One Piece PFP – Best Seller, Commission Open*: memakai lisensi yang sangat terkenal, tanda pisah sebagai pemisah, kata promosi, dan status toko.
