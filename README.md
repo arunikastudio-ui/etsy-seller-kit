@@ -7,6 +7,7 @@ Kumpulan skill Claude untuk seller Etsy produk digital ilustrasi: PFP, model VTu
 | Skill | Fungsi |
 |---|---|
 | formula-judul-etsy | Menyusun judul listing dengan formula 3 blok, bank keyword, dan rotasi antar listing |
+| alt-text-etsy | Menulis 10 alt text berbeda untuk foto listing, memperkuat keyword judul |
 
 ## Cara pasang
 
