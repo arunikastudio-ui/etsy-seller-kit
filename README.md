@@ -7,7 +7,8 @@ Kumpulan skill Claude untuk seller Etsy produk digital ilustrasi: PFP, model VTu
 | Skill | Fungsi |
 |---|---|
 | formula-judul-etsy | Menyusun judul listing dengan formula 3 blok, bank keyword, dan rotasi antar listing |
-| alt-text-etsy | Menulis 10 alt text berbeda untuk foto listing, memperkuat keyword judul |
+| formula-alt-text-etsy | Menulis 10 alt text berbeda untuk foto listing, memperkuat keyword judul |
+| formula-tag-etsy | Menyusun 13 tag listing yang memperkuat judul, dengan rotasi antar listing |
 
 ## Cara pasang
 
@@ -27,6 +28,7 @@ Ketik perintah ini di chat, lalu sebutkan produknya:
 
 ```
 /etsy-seller-kit:formula-judul-etsy buatkan judul untuk custom emotes
+/etsy-seller-kit:formula-tag-etsy buatkan tag untuk custom emotes
 ```
 
 Anda juga bisa menulis biasa, misalnya "bikin judul etsy untuk sticker kawaii". Claude akan langsung membuat:
@@ -68,12 +70,24 @@ Anda tidak wajib menyiapkan judul best seller. Tapi kalau Anda menempelkan 3 sam
 - Simbol `$ ^ ` °`, karakter `% : &` lebih dari sekali, dan tanda pisah atau garis miring sebagai pemisah.
 - Judul lebih dari 140 karakter.
 
+## Formula tag
+
+- **13 tag per listing**, masing-masing maksimal 20 karakter, hanya huruf, angka, dan spasi.
+- **Satu kata paling banyak muncul di 2 tag.** Kalau *vtuber* sudah ada di dua tag, tag lain memakai sinonim seperti *live2d* atau *stream avatar*. Kata sambung seperti *for* dan *with* tidak dihitung.
+- Komposisi: 3 inti produk, 3 sinonim atau istilah teknis, 2 gaya, 3 target dan platform, 2 pembeli atau kegunaan lain.
+- Minimal 3 tag mengulang frasa inti judul, dan minimal satu tag memuat target "for".
+- Antar listing dalam satu niche, paling banyak 4 tag yang persis sama.
+- Daftar kata yang dilarang sama dengan aturan judul.
+
+Kalau judul sudah ada, tempelkan judulnya supaya tag disusun dari judul itu.
+
 ## Tips
 
 Kalau Anda memperbaiki judul listing yang sudah laris, ubah sesedikit mungkin, lalu pantau Etsy Stats selama 2 sampai 4 minggu setelahnya.
 
 ## Catatan versi
 
+- **2.3.0**: skill baru formula-tag-etsy untuk menyusun 13 tag listing, lengkap dengan script cek.
 - **2.1.0**: produk dibagi menjadi khusus streaming (emotes, VTuber, PNGtuber, VRoid) dan universal (PFP, 3D modeling, 3D sculpting, clipart). Produk universal menyebar target "for" ke pasar yang berbeda. Blok 1 wajib memuat penanda jenis produk. Kata fisik hanya boleh untuk produk file dengan penjelas. Blok 2 antar listing tidak boleh hanya beda satu kata, dan script cek ikut memeriksanya. Contoh baru untuk PFP, VRoid, 3D modeling, dan 3D sculpting.
 - **2.0.0**: aturan judul diperbarui. Judul best seller tidak wajib lagi, bank keyword dan judul langsung diberikan dalam satu jawaban, default 4 listing, Blok 1 antar listing tidak boleh memakai kata yang persis sama, pemisah `|` boleh dipakai, nama merek yang tidak terlalu besar boleh dipakai, ada daftar kata yang dilarang, dan script cek diperbarui. Plugin kini mencakup semua produk digital ilustrasi.
 - **1.0.0**: rilis pertama, berisi formula-judul-etsy.
