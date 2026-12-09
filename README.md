@@ -9,6 +9,7 @@ Kumpulan skill Claude untuk seller Etsy produk digital ilustrasi: PFP, model VTu
 | formula-judul-etsy | Menyusun judul listing dengan formula 3 blok, bank keyword, dan rotasi antar listing |
 | formula-alt-text-etsy | Menulis 10 alt text berbeda untuk foto listing, memperkuat keyword judul |
 | formula-tag-etsy | Menyusun 13 tag listing yang memperkuat judul, dengan rotasi antar listing |
+| formula-cs-etsy | Membalas chat client dengan 2 strategi, bubble chat pendek, cabang jika-maka, follow up, upselling per momen, dan cek aturan Etsy |
 
 ## Cara pasang
 
@@ -29,6 +30,7 @@ Ketik perintah ini di chat, lalu sebutkan produknya:
 ```
 /etsy-seller-kit:formula-judul-etsy buatkan judul untuk custom emotes
 /etsy-seller-kit:formula-tag-etsy buatkan tag untuk custom emotes
+/etsy-seller-kit:formula-cs-etsy balas chat client ini: [tempel chat client]
 ```
 
 Anda juga bisa menulis biasa, misalnya "bikin judul etsy untuk sticker kawaii". Claude akan langsung membuat:
@@ -81,12 +83,28 @@ Anda tidak wajib menyiapkan judul best seller. Tapi kalau Anda menempelkan 3 sam
 
 Kalau judul sudah ada, tempelkan judulnya supaya tag disusun dari judul itu.
 
+## Formula CS (balas chat client)
+
+Tempelkan chat dari client, untuk produk apa pun. Claude memberikan:
+
+- **Analisis singkat:** gaya client (dry text atau suka bercerita), tahap percakapan, kebutuhan client, peluang upselling, dan momen upsell berikutnya.
+- **2 strategi balasan** dengan pendekatan berbeda. Setiap strategi berisi bubble chat pendek yang dikirim berurutan, lalu cabang jika-maka untuk kemungkinan balasan client.
+- **Penanda `[[ISI: ...]]`** untuk harga, waktu pengerjaan, atau info yang belum Anda sebutkan. Claude tidak mengarang angka.
+- **Catatan Etsy:** pengingat Custom Order untuk biaya tambahan, peringatan penipuan, dan jadwal follow up.
+
+Aturan utama:
+- Balasan untuk client selalu dalam bahasa Inggris.
+- Upselling disebar per momen: saat preview atau WIP, lalu saat hasil final. Satu penawaran per momen, dan berhenti setelah ditolak 2×.
+- Follow up maksimal 2×, dengan jeda paling lama 2 hari.
+- Semua percakapan dan pembayaran tetap di Etsy. Biaya tambahan setelah checkout lewat Custom Order. Tidak ada imbalan untuk review.
+
 ## Tips
 
 Kalau Anda memperbaiki judul listing yang sudah laris, ubah sesedikit mungkin, lalu pantau Etsy Stats selama 2 sampai 4 minggu setelahnya.
 
 ## Catatan versi
 
+- **2.4.0**: skill baru formula-cs-etsy untuk membalas chat client: 2 strategi dengan bubble chat dan cabang jika-maka, peta upselling per momen, follow up maksimal 2×, dan cek aturan Messages Etsy.
 - **2.3.0**: skill baru formula-tag-etsy untuk menyusun 13 tag listing, lengkap dengan script cek.
 - **2.1.0**: produk dibagi menjadi khusus streaming (emotes, VTuber, PNGtuber, VRoid) dan universal (PFP, 3D modeling, 3D sculpting, clipart). Produk universal menyebar target "for" ke pasar yang berbeda. Blok 1 wajib memuat penanda jenis produk. Kata fisik hanya boleh untuk produk file dengan penjelas. Blok 2 antar listing tidak boleh hanya beda satu kata, dan script cek ikut memeriksanya. Contoh baru untuk PFP, VRoid, 3D modeling, dan 3D sculpting.
 - **2.0.0**: aturan judul diperbarui. Judul best seller tidak wajib lagi, bank keyword dan judul langsung diberikan dalam satu jawaban, default 4 listing, Blok 1 antar listing tidak boleh memakai kata yang persis sama, pemisah `|` boleh dipakai, nama merek yang tidak terlalu besar boleh dipakai, ada daftar kata yang dilarang, dan script cek diperbarui. Plugin kini mencakup semua produk digital ilustrasi.
