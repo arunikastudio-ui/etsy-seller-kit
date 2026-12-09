@@ -1,7 +1,7 @@
 {
   "name": "etsy-seller-kit",
-  "version": "2.3.0",
-  "description": "Skill untuk seller Etsy produk digital ilustrasi: formula judul listing dengan 3 blok, alt text foto listing, dan 13 tag listing dengan rotasi antar listing.",
+  "version": "2.4.0",
+  "description": "Skill untuk seller Etsy produk digital ilustrasi: formula judul listing dengan 3 blok, alt text foto listing, 13 tag listing dengan rotasi antar listing, dan balasan chat client untuk follow up dan upselling.",
   "author": {
     "name": "Arunika Studio"
   },
@@ -13,6 +13,7 @@
     "ilustrasi",
     "bahasa indonesia",
     "tag etsy",
-    "alt text"
+    "alt text",
+    "customer service"
   ]
 }
