@@ -10,6 +10,7 @@ Kumpulan skill Claude untuk seller Etsy produk digital ilustrasi: PFP, model VTu
 | formula-alt-text-etsy | Menulis 10 alt text berbeda untuk foto listing, memperkuat keyword judul |
 | formula-tag-etsy | Menyusun 13 tag listing yang memperkuat judul, dengan rotasi antar listing |
 | formula-cs-etsy | Membalas chat client dengan 2 strategi, bubble chat pendek, cabang jika-maka, follow up, upselling per momen, dan cek aturan Etsy |
+| formula-evaluasi-akun-etsy | Membuat halaman Evaluasi akun Etsy pribadi: review akun dari screenshot Shop Manager, tab SEO, tab CSing, dan metode evaluasi |
 
 ## Cara pasang
 
@@ -31,9 +32,12 @@ Ketik perintah ini di chat, lalu sebutkan produknya:
 /etsy-seller-kit:formula-judul-etsy buatkan judul untuk custom emotes
 /etsy-seller-kit:formula-tag-etsy buatkan tag untuk custom emotes
 /etsy-seller-kit:formula-cs-etsy balas chat client ini: [tempel chat client]
+/etsy-seller-kit:formula-evaluasi-akun-etsy buatkan halaman evaluasi akun etsy
 ```
 
-Anda juga bisa menulis biasa, misalnya "bikin judul etsy untuk sticker kawaii". Claude akan langsung membuat:
+Halaman evaluasi dibuat di akun Claude Anda sendiri dan bersifat privat. Isinya tab Review akun (unggah screenshot Shop Manager), SEO, CSing, dan Metode. Kalau plugin diperbarui, minta "update halaman evaluasi akun etsy" supaya halaman memakai skill terbaru.
+
+Anda juga bisa menulis biasa, misalnya "bikin judul etsy untuk sticker hewan". Claude akan langsung membuat:
 
 - bank keyword untuk produk Anda,
 - 4 judul listing (atau sesuai jumlah yang Anda sebut),
@@ -104,6 +108,7 @@ Kalau Anda memperbaiki judul listing yang sudah laris, ubah sesedikit mungkin, l
 
 ## Catatan versi
 
+- **2.5.0**: skill baru formula-evaluasi-akun-etsy. Claude membuat halaman Evaluasi akun Etsy pribadi berisi review akun dari screenshot, tab SEO dan CSing yang memakai skill terbaru di plugin, dan tab Metode.
 - **2.4.1**: formula judul, tag, dan alt text tidak lagi memakai kata gaya yang tidak pasti ada di setiap hasil (*Chibi*, *Cute*, *Kawaii*). Kata personalisasi di Blok 1 cukup satu kata, jadi *Hand Drawn* diganti *Original*. Contoh judul, tag, dan alt text diperbarui.
 - **2.4.0**: skill baru formula-cs-etsy untuk membalas chat client: 2 strategi dengan bubble chat dan cabang jika-maka, peta upselling per momen, follow up maksimal 2×, dan cek aturan Messages Etsy.
 - **2.3.0**: skill baru formula-tag-etsy untuk menyusun 13 tag listing, lengkap dengan script cek.

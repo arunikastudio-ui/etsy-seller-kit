@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluasi akun Etsy</title>
+<meta name="claude:search" content="Alat evaluasi akun toko Etsy. Pengguna mengunggah screenshot Stats, traffic, listing, orders, Marketplace Insights, dan Etsy Ads, lalu Claude membaca angkanya untuk dicek dan dilengkapi data manual. Tampilan oranye bersih dengan kotak unggah per screenshot dan contoh gambar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--bg:#FFF7F2;--card:#FFFFFF;--ink:#1E2A3B;--mute:#5B5554;--line:#F6E1D6;--tint:#FFEDE3;--acc:#C2410C;--accInk:#7C2D12;--hero:#F1641E;--ok:#166534;--okBg:#F0FDF4;--bad:#991B1B;--badBg:#FEE2E2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}h1,h2,h3{margin:0;line-height:1.15}p{margin:0}
+button,input,select{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 18px 64px;display:flex;flex-direction:column;gap:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 24px rgba(194,65,12,.08)}
+.pill{font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--tint);color:var(--accInk);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+.logo{width:44px;height:44px;border-radius:14px;background:var(--hero);display:grid;place-items:center}
+.tabs{display:flex;flex-wrap:wrap;gap:8px 24px;font-weight:500}.tabs a{color:var(--ink);text-decoration:none;padding-bottom:6px;border-bottom:3px solid transparent}.tabs a.on{border-color:var(--ink)}
+.hero{position:relative;background:var(--hero);border-radius:30px;padding:38px 40px;overflow:hidden;color:#1E2A3B}
+.hero::after{content:"";position:absolute;right:-70px;bottom:-140px;width:380px;height:380px;border-radius:50%;background:#F4834A}
+.hero>*{position:relative;z-index:1}
+.hero h1{font-size:clamp(32px,5vw,44px);font-weight:700;margin:8px 0 10px}
+.hero p{max-width:560px;color:#2B1206}
+.eyebrow{font-size:13px;font-weight:600;color:#5A1F05}
+.prog{max-width:440px;margin-top:18px;display:flex;flex-direction:column;gap:8px}
+.prog .row{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#5A1F05}
+.bar{height:10px;background:#fff;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#1E2A3B;border-radius:99px;transition:width .3s}
+</style>
+<nav aria-label="Menu utama">
+<div class="brand"><span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></span>Etsy Seller Kit</div>
+<div class="tabs" role="tablist"><a href="#" class="on" aria-current="page" data-tab="p-upload">Review akun</a><a href="#" aria-disabled="true" title="Tersedia di tahap berikutnya">Laporan</a><a href="#" data-tab="p-seo">SEO</a><a href="#" data-tab="p-cs">CSing</a><a href="#" aria-disabled="true" title="Tersedia di tahap berikutnya">Riwayat</a><a href="#" data-tab="p-think">Metode</a></div>
+</nav>
+<div id="p-upload" style="display:flex;flex-direction:column;gap:24px">
+<section class="hero">
+<p class="eyebrow">Etsy Seller Kit</p>
+<h1>Evaluasi akun Etsy</h1>
+<p>Unggah screenshot dari Shop Manager dan isi beberapa data. Ambil semua screenshot di waktu yang sama, dengan rentang tanggal yang sama.</p>
+<div class="prog"><div class="row"><span>Progres screenshot wajib</span><b id="progTxt" style="color:#1E2A3B">0 dari 6</b></div><div class="bar"><i id="progBar"></i></div></div>
+</section>
+
+<style>
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;align-items:start}
+.slot{padding:18px;display:flex;flex-direction:column;gap:12px}
+.slot .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.no{font-size:12px;font-weight:600;color:var(--mute)}
+.where{font-size:13px;color:var(--mute);line-height:1.45}
+figure{margin:0;display:flex;flex-direction:column;gap:6px}
+figcaption{font-size:12px;font-weight:600;color:var(--mute)}
+figure img{width:100%;height:160px;object-fit:contain;object-position:top;background:var(--tint);border:1px solid var(--line);border-radius:12px}
+.drop{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 12px;background:transparent;border:1.5px dashed var(--mute);border-radius:14px;color:var(--ink);font-weight:600;font-size:14px;width:100%;min-height:44px}
+.drop.over{border-color:var(--acc);background:var(--tint)}
+.res{display:flex;flex-direction:column;gap:8px;border-radius:14px;padding:12px;font-size:13px}
+.res.ok{background:var(--okBg);color:var(--ok)}.res.wait{background:var(--tint);color:var(--accInk)}.res.err{background:var(--badBg);color:var(--bad)}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap}.thumbs img{width:56px;height:40px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:6px 10px;align-items:center;color:var(--ink)}
+.kv input{height:36px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:14px;width:100%}
+.mini{width:100%;border-collapse:collapse;font-size:12px;color:var(--ink)}.mini th,.mini td{text-align:start;padding:4px 6px;border-bottom:1px solid var(--line)}.mini th{color:var(--mute);font-weight:600}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--acc);font-weight:600;font-size:13px}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff;height:48px;padding:0 24px;font-size:15px}
+details summary{cursor:pointer;font-weight:600;font-size:12px;color:var(--ink)}
+.scroll{overflow-x:auto}
+</style>
+<section aria-labelledby="h-ss" style="display:flex;flex-direction:column;gap:14px">
+<div class="head"><h2 id="h-ss" style="font-size:22px">1. Screenshot</h2><p class="where">Klik kotak atau seret gambar ke dalamnya. Claude membaca angkanya, lalu cek dan perbaiki kalau ada yang salah.</p></div>
+<div class="grid" id="slots"></div>
+</section>
+
+<style>
+.form{padding:24px;display:flex;flex-direction:column;gap:16px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+label.f input,label.f select{height:44px;padding:0 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-size:16px;font-weight:400}
+.foot{padding:20px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+#out{padding:20px 24px;display:none;flex-direction:column;gap:10px}
+#out pre{margin:0;max-height:420px;overflow:auto;font-size:12px;background:var(--tint);padding:12px;border-radius:12px;white-space:pre-wrap}
+</style>
+<section aria-labelledby="h-man" style="display:flex;flex-direction:column;gap:14px">
+<div class="head"><h2 id="h-man" style="font-size:22px">2. Standar layanan</h2><p class="where">Persentase pelayanan toko dari halaman Star Seller. Menggantikan isian refund, cancel, komplain, dan balas chat.</p></div>
+<div class="grid" id="slots2"></div>
+</section>
+
+<div class="card foot">
+<div style="display:flex;flex-direction:column;gap:4px"><b id="missTitle" style="font-size:15px">Belum ada screenshot</b><span id="missText" class="where">Mulai dari screenshot wajib.</span></div>
+<button class="btn main" id="go" type="button">Mulai evaluasi</button>
+</div>
+<section class="card" id="out" aria-live="polite">
+<h2 style="font-size:20px">Data siap dievaluasi</h2>
+<p class="where">Tahap ini menampilkan semua data yang terkumpul. Perhitungan aturan dan dashboard laporan menyusul di tahap berikutnya.</p>
+<pre id="dump"></pre>
+<div class="acts"><button class="btn" id="copy" type="button">Salin data</button></div>
+</section>
+</div>
+<style>
+.think{padding:24px;display:flex;flex-direction:column;gap:16px}
+.think summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer}
+.think summary::-webkit-details-marker{display:none}
+.think summary .tg{font-size:13px;font-weight:600;color:var(--acc)}
+.think[open] summary .tg::after{content:" ▲"}.think:not([open]) summary .tg::after{content:" ▼"}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.step{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:18px;padding:14px}
+.step .n{flex:none;width:30px;height:30px;border-radius:99px;background:var(--hero);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+.princ{background:var(--tint);border-radius:16px;padding:14px 16px;font-size:14px;color:var(--accInk)}
+</style>
+<section id="p-think" class="card think" hidden aria-labelledby="h-think">
+<div style="display:flex;flex-direction:column;gap:4px"><h2 id="h-think" style="font-size:26px;color:var(--ink)">Metode evaluasi</h2><span class="where">Kenapa setiap data diminta, dan urutan pengecekannya.</span></div>
+<p class="princ"><b>Prinsipnya: SEO terbaik adalah sales.</b> Etsy memberi traffic ke toko yang ia percaya, yaitu toko yang menyelesaikan order tepat waktu, punya kas yang cukup untuk menanggung order berjalan, dan rekeningnya sehat. Karena itu masalah order, kas, dan rekening dicek lebih dulu, lalu tren, dan SEO paling akhir.</p>
+<ol class="steps">
+<li class="step"><span class="n">1</span><div style="display:flex;flex-direction:column;gap:6px"><h3 style="font-size:15px">Traffic dan konversi</h3><p class="where" style="color:var(--ink)">Melihat apakah toko sedang turun, dan apakah pengunjung yang datang benar-benar membeli. Visits di atas 15 per hari bagus, conversion 3% ke atas bagus sekali. Traffic turun tapi konversi tinggi artinya SEO sudah tepat sasaran, jadi belum perlu diubah.</p><p style="font-size:12px;color:var(--accInk)"><b>Data:</b> Dashboard Stats, Stats lengkap</p></div></li>
+<li class="step"><span class="n">2</span><div style="display:flex;flex-direction:column;gap:6px"><h3 style="font-size:15px">Kesehatan order</h3><p class="where" style="color:var(--ink)">Satu order telat, chat yang lama dibalas, rating rendah, atau case bisa membuat Etsy menurunkan traffic. Order digital: sampai 1 minggu aman, 2 sampai 3 minggu waspada, 4 minggu ke atas bahaya. Persentase pelayanan dibandingkan dengan target Star Seller.</p><p style="font-size:12px;color:var(--accInk)"><b>Data:</b> Orders, Standar layanan (response rate, on-time shipping, rating, case)</p></div></li>
+<li class="step"><span class="n">3</span><div style="display:flex;flex-direction:column;gap:6px"><h3 style="font-size:15px">Prosentase kas yang digaransikan ke Etsy</h3><p class="where" style="color:var(--ink)">Etsy ikut menanggung risiko order yang belum dikirim. Kalau uang di Etsy sudah ditarik semua sementara banyak order belum selesai, Etsy tidak punya jaminan dan bisa menurunkan traffic. Rumusnya current + pending + reserve dibagi total order berjalan dalam Rupiah. Di bawah 30% tidak aman, 30 sampai 50% cukup aman, 50% ke atas aman.</p><p style="font-size:12px;color:var(--accInk)"><b>Data:</b> Payment account, total order berjalan (USD), kurs</p></div></li>
+<li class="step"><span class="n">4</span><div style="display:flex;flex-direction:column;gap:6px"><h3 style="font-size:15px">Rekening</h3><p class="where" style="color:var(--ink)">Penarikan kecil (di bawah Rp28.000) bisa ditolak bank, lalu Etsy menganggap rekening bermasalah dan meminta Update your bank. Selama proses itu traffic bisa turun. Tarik dana bulanan, jangan harian.</p><p style="font-size:12px;color:var(--accInk)"><b>Data:</b> Jadwal deposit, notifikasi Update your bank</p></div></li>
+<li class="step"><span class="n">5</span><div style="display:flex;flex-direction:column;gap:6px"><h3 style="font-size:15px">Tren dan niche</h3><p class="where" style="color:var(--ink)">Traffic bisa turun karena kata kunci produk sedang sepi dicari, atau karena toko terlalu bergantung pada satu niche (50% listing atau lebih).</p><p style="font-size:12px;color:var(--accInk)"><b>Data:</b> Marketplace Insights, Listings</p></div></li>
+<li class="step"><span class="n">6</span><div style="display:flex;flex-direction:column;gap:6px"><h3 style="font-size:15px">SEO</h3><p class="where" style="color:var(--ink)">Dicek paling akhir. Etsy Search turun 75% atau lebih: update tag. Etsy marketing and SEO turun 70 sampai 75%: update judul. Listing ranking 1 sampai 10 dan listing yang ada sales-nya tidak diubah.</p><p style="font-size:12px;color:var(--accInk)"><b>Data:</b> How shoppers found you, Listings</p></div></li>
+<li class="step"><span class="n">7</span><div style="display:flex;flex-direction:column;gap:6px"><h3 style="font-size:15px">Iklan (kalau beriklan)</h3><p class="where" style="color:var(--ink)">Iklan dinilai di hari ke-8: direm, diturunkan strateginya, atau dinaikkan. Strategi iklan tidak disarankan kalau prosentase kas di bawah 30%.</p><p style="font-size:12px;color:var(--accInk)"><b>Data:</b> Etsy Ads, Stats bulan lalu</p></div></li>
+</ol>
+<p class="where" style="font-size:13px"><b style="color:var(--ink)">Toko baru</b> (baru mulai jualan, baru mengunggah listing, atau 15 hari lebih tanpa order): urutannya dibalik, SEO dicek lebih dulu. Aturan kas dan rekening berdasarkan pengalaman lapangan, bukan aturan resmi Etsy.</p>
+<div style="display:flex;flex-direction:column;gap:6px;margin-top:12px;padding-top:20px;border-top:1px solid var(--line)"><h2 style="font-size:22px">Metode SEO listing</h2><span class="where">Cara tab SEO menyusun judul, tag, dan alt text, mengikuti formula di Etsy Seller Kit.</span></div>
+<ol class="steps"><li class="step"><span class="n">1</span><div style="display:flex;flex-direction:column;gap:6px"><h3 style="font-size:15px">Judul</h3><p style="font-size:12px;color:var(--accInk)">Formula 3 blok, ditulis dalam bahasa Inggris, maksimal 140 karakter.</p><ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:13px;line-height:1.45"><li><b>Bank keyword dulu.</b> Kumpulkan variasi kata per kelompok: personalisasi, nama produk, fitur, target "for", dan gaya. Semua harus relevan dengan produk.</li><li><b>Blok 1</b> (sekitar 3 kata): personalisasi, gaya, dan nama produk, misalnya <i>Custom Anime PFP</i>. Paling penting karena di HP hanya sekitar 40 karakter awal yang terlihat.</li><li><b>Blok 2:</b> sinonim produk, format, atau fitur.</li><li><b>Blok 3:</b> detail lalu wajib diakhiri target "for", misalnya <i>for VTuber Debut</i>, supaya listing mengerucut ke satu pembeli.</li><li>Pemisah blok pakai koma atau |. Tidak ada kata yang sama muncul dua kali dalam satu judul.</li><li>Produk streaming diarahkan ke Twitch, YouTube, Discord, dan sejenisnya. Produk universal (PFP, 3D, clipart) disebar ke pasar berbeda, satu listing satu pasar.</li><li><b>Rotasi antar listing:</b> kata di Blok 1 tidak boleh sama antar listing, target "for" setiap listing berbeda, dan Blok 2 tidak boleh hanya beda satu kata.</li></ul></div></li><li class="step"><span class="n">2</span><div style="display:flex;flex-direction:column;gap:6px"><h3 style="font-size:15px">Tag</h3><p style="font-size:12px;color:var(--accInk)">13 tag per listing, huruf kecil, maksimal 20 karakter per tag.</p><ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:13px;line-height:1.45"><li><b>Komposisi tetap:</b> 3 inti produk, 3 sinonim dan istilah teknis, 2 gaya, 3 target dan platform, 2 pembeli atau kegunaan lain.</li><li>Tag disusun dari judul. Minimal 3 tag mengulang frasa inti judul, sisanya menambah frasa yang tidak muat di judul.</li><li>Satu kata paling banyak muncul di 2 tag. Kata sambung seperti for, and, with tidak dihitung.</li><li>Pakai frasa 2 sampai 3 kata. Tag satu kata membuang slot.</li><li>Minimal satu tag memuat target "for" listing itu.</li><li><b>Rotasi antar listing:</b> paling banyak 4 tag yang persis sama antar dua listing, dan kelompok target serta platform harus berbeda.</li></ul></div></li><li class="step"><span class="n">3</span><div style="display:flex;flex-direction:column;gap:6px"><h3 style="font-size:15px">Alt text</h3><p style="font-size:12px;color:var(--accInk)">10 alt text berbeda per listing, satu untuk setiap foto, maksimal 230 karakter.</p><ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:13px;line-height:1.45"><li><b>Formula:</b> variasi keyword produk, apa yang terlihat di foto, lalu target "for".</li><li>Isi harus sesuai foto. Tanpa foto atau penjelasan, dipakai urutan foto bawaan: foto utama, contoh, close-up, mockup, variasi, proses, dari referensi, paket, dan file yang diterima.</li><li>Tidak dibuka dengan <i>image of</i> atau <i>photo of</i>, tidak menyalin judul utuh, dan keyword tidak muncul dua kali dalam satu alt text.</li><li>Dua kata pertama setiap alt text harus berbeda.</li><li>Frasa nama produk yang sama dipakai paling banyak di 2 foto. Dari 10 alt text, minimal 4 target "for" berbeda.</li><li>Foto 1 memakai target "for" dari judul. Foto informasi (paket, file) boleh tanpa "for".</li></ul></div></li></ol>
+<div class="princ"><b>Yang dilarang di judul, tag, dan alt text:</b> lisensi besar yang ketat (One Piece, Marvel, Disney, Pokemon), nama orang terkenal, klaim resmi, kata dewasa, info harga atau diskon, kata promosi seperti Best Seller, status toko seperti Commission Open, dan emoji. Untuk produk digital, hindari kata barang fisik (figure, poster, keychain) kecuali produknya file yang dicetak sendiri dan ada penjelas seperti STL atau printable.</div>
+</section>
+<style>
+.tool{display:flex;flex-direction:column;gap:20px}
+.tool .card{padding:24px;display:flex;flex-direction:column;gap:16px}
+.tool textarea{width:100%;min-height:96px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;resize:vertical}
+.tool label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.chk{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:500}.chk label{display:flex;gap:6px;align-items:center}
+.chk input{width:18px;height:18px;accent-color:var(--acc)}
+.log{display:flex;flex-direction:column;gap:14px}
+.msg{border-radius:18px;padding:16px 18px;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.msg.u{background:var(--tint);color:var(--accInk);align-self:flex-end;max-width:85%;white-space:pre-wrap}
+.msg.a{background:var(--card);border:1px solid var(--line)}
+.msg.a h1,.msg.a h2,.msg.a h3,.msg.a h4{font-size:16px;margin:14px 0 6px}.msg.a h1:first-child,.msg.a h2:first-child,.msg.a h3:first-child{margin-top:0}
+.msg.a p{margin:6px 0}.msg.a ul,.msg.a ol{margin:6px 0;padding-left:22px}
+.msg.a code{background:var(--tint);padding:1px 5px;border-radius:6px;font-size:13px}
+.msg.a pre{background:var(--tint);padding:10px;border-radius:10px;overflow:auto;white-space:pre-wrap}.msg.a pre code{background:none;padding:0}
+.msg.a table{border-collapse:collapse;font-size:13px;margin:8px 0;display:block;overflow-x:auto}.msg.a th,.msg.a td{border:1px solid var(--line);padding:5px 8px;text-align:start;vertical-align:top}
+.msg.a blockquote{margin:6px 0;padding:4px 12px;border-left:3px solid var(--hero);color:var(--mute)}
+.msg .acts{margin-top:10px}
+.follow{display:flex;gap:10px;align-items:flex-end}.follow textarea{min-height:52px}
+.thinking{color:var(--mute);font-style:italic}
+</style>
+
+<section id="p-seo" class="tool" hidden aria-labelledby="h-seo">
+<div class="card">
+<div><h2 id="h-seo" style="font-size:26px">SEO listing</h2><p class="where">Tulis produknya. Claude menyusun judul, tag, dan alt text dengan formula dari Etsy Seller Kit, sama seperti di chat.</p></div>
+<label class="f">Tentang produk<textarea data-in="seo_prod" placeholder="Contoh: custom PFP anime chibi, digital download, untuk hadiah pasangan dan avatar Twitch"></textarea></label>
+<p role="note" style="background:var(--badBg);color:var(--bad);border:1px solid var(--bad);border-radius:14px;padding:12px 16px;font-size:14px"><b>Aturan ubah tag:</b> 1 listing cukup diubah 1x sebulan, dan hanya kalau traffic turun 75% atau lebih.</p>
+<div class="chk" role="group" aria-label="Yang dibuat"><span style="font-weight:600">Buatkan:</span><label><input type="checkbox" data-sk="judul" checked>Judul</label><label><input type="checkbox" data-sk="tag" checked>Tag</label><label><input type="checkbox" data-sk="alt" checked>Alt text</label></div>
+<div class="acts"><button class="btn main" type="button" data-run="seo">Jalankan</button><button class="btn" type="button" data-reset="seo">Mulai ulang</button></div>
+</div>
+<div class="log" id="log-seo" aria-live="polite"></div>
+<div class="follow" id="fol-seo" hidden><textarea data-fol="seo" placeholder="Tanya lanjutan atau minta revisi, misalnya: judulnya pakai keyword vtuber"></textarea><button class="btn main" type="button" data-send="seo">Kirim</button></div>
+</section>
+
+<section id="p-cs" class="tool" hidden aria-labelledby="h-cs">
+<div class="card">
+<div><h2 id="h-cs" style="font-size:26px">CSing</h2><p class="where">Tempel chat dari client. Claude membaca gaya client lalu menyusun balasan dengan formula CS dari Etsy Seller Kit.</p></div>
+<label class="f">Chat client<textarea data-in="cs_chat" style="min-height:180px" placeholder="Salin percakapan dari Etsy Messages, termasuk balasanmu sebelumnya kalau ada"></textarea></label>
+<label class="f">Info tambahan (opsional)<textarea data-in="cs_info" style="min-height:72px" placeholder="Contoh: harga PFP $25, pengerjaan 5 hari, order sudah dibayar, sedang tahap sketsa"></textarea></label>
+<div class="acts"><button class="btn main" type="button" data-run="cs">Jalankan</button><button class="btn" type="button" data-reset="cs">Mulai ulang</button></div>
+</div>
+<div class="log" id="log-cs" aria-live="polite"></div>
+<div class="follow" id="fol-cs" hidden><textarea data-fol="cs" placeholder="Tanya lanjutan, misalnya: client balas begini, ..."></textarea><button class="btn main" type="button" data-send="cs">Kirim</button></div>
+</section>
+
+
+
+</div>
+
+<script>
+{
+const T={req:['Wajib','var(--tint)','var(--accInk)'],ads:['Wajib untuk iklan','var(--tint)','var(--accInk)'],opt:['Opsional','#F4F4F5','#3F3F46'],man:['Isi manual','#FFEDE3','#9A3412']};
+const SLOTS=[
+ {id:'s01',no:'01',t:'Dashboard Stats',w:'Shop Manager > Dashboard, bagian Stats',tag:'req',img:'contoh/01-dashboard.jpg',
+  ask:'Ini screenshot kartu Stats di dashboard Etsy. Ambil: periode (teks rentang tanggal), views, views_yoy_pct, visits, visits_yoy_pct, orders, orders_yoy_pct, revenue (angka saja), revenue_yoy_pct, currency. Persen turun ditulis negatif.'},
+ {id:'s02',no:'02',t:'Stats lengkap bulan ini',w:'Stats > View all, rentang This month (tanggal 1 sampai 7: Last 30 days)',tag:'req',img:'contoh/02-stats.jpg',
+  ask:'Ini halaman Stats Etsy dengan grafik Visits, Orders, Conversion rate, Revenue. Ambil: periode (teks), start_date, end_date (YYYY-MM-DD bila terbaca), visits, visits_yoy_pct, orders, orders_yoy_pct, conversion_rate_pct, conversion_yoy_pct, revenue, revenue_yoy_pct, lalu daily: array per tanggal {date, visits, orders, conversion_pct, revenue} yang diperkirakan dari grafik. Persen turun ditulis negatif.'},
+ {id:'s03',no:'03',t:'Stats bulan sebelumnya',w:'Sama seperti 02, rentang tanggal diganti ke bulan lalu',tag:'ads',img:'contoh/02-stats.jpg',
+  ask:'Ini halaman Stats Etsy untuk bulan sebelumnya. Ambil: periode (teks), start_date, end_date, visits, orders, conversion_rate_pct, revenue, lalu daily: array per tanggal {date, weekday, visits, orders} yang diperkirakan dari grafik.'},
+ {id:'s04',no:'04',t:'How shoppers found you',w:'Stats > scroll ke bagian How shoppers found you',tag:'req',img:'contoh/04-traffic.jpg',
+  ask:'Ini bagian How shoppers found you di Stats Etsy. Ambil: from_etsy_pct, from_you_pct, etsy_app_pages, etsy_app_pages_yoy_pct, etsy_search, etsy_search_yoy_pct, etsy_marketing_seo, etsy_marketing_seo_yoy_pct, direct_referral, direct_referral_yoy_pct, social_media, social_media_yoy_pct, etsy_ads, other_traffic, other_traffic_yoy_pct, share_save_clicks, share_save_orders. Angka visits saja. Persen turun ditulis negatif. Jangan sertakan nama toko.'},
+ {id:'s05',no:'05',t:'Listings',w:'Stats > tabel Listings. Boleh beberapa gambar: halaman 1, 2, dan seterusnya',tag:'req',img:'contoh/05-listings.jpg',multi:true,
+  ask:'Ini tabel Listings di Stats Etsy. Ambil: page (nomor halaman yang aktif di bawah tabel bila terlihat, jika tidak null), rows: array {rank (urutan di halaman ini mulai 1), title, views, favorites, orders, revenue, status}.'},
+ {id:'s06',no:'06',t:'Payment account',w:'Shop Manager > Finances > Payment account',tag:'man',img:'contoh/06-payment.jpg',manual:true},
+ {id:'s07',no:'07',t:'Orders',w:'Orders & Shipping, order yang belum selesai. Sampel saja cukup',tag:'req',img:'contoh/07-orders.jpg',multi:true,
+  ask:'Ini halaman Orders Etsy. Ambil orders: array {order_no, total, coupon, product, ordered_date (YYYY-MM-DD), kind ("ship_by" bila ada tanggal Ship by, "digital" bila Digital delivery atau No estimate), ship_by_date (YYYY-MM-DD atau null)}. JANGAN sertakan nama pembeli, nama penerima, atau alamat.'},
+ {id:'s08',no:'08',t:'Marketplace Insights',w:'Marketing > Marketplace Insights, kata kunci produk terlaris di toko',tag:'opt',img:'contoh/08-insights.jpg',
+  ask:'Ini halaman Marketplace Insights Etsy. Ambil: keyword, period, searches, searches_change_pct, search_results, chart_low (teks tanggal dan nilai kira-kira), chart_peak (teks tanggal dan nilai kira-kira), chart_end (teks kondisi di ujung grafik), avg7_direction ("naik","turun","datar"), similar: array {term, searches, search_results}. Abaikan label conversion rate.'},
+ {id:'s09',no:'09',t:'Etsy Ads',w:'Marketing > Etsy Ads. Wajib kalau toko sedang beriklan',tag:'opt',img:'contoh/09-ads.jpg',
+  ask:'Ini halaman Etsy Ads. Ambil: period, views, clicks, orders, revenue, spend, roas, start_date (tanggal pertama grafik yang tidak nol, YYYY-MM-DD bila bisa), daily: array {date, views}, listings: array {title, strategy, views, clicks, click_rate_pct, orders, revenue, spend}.'}
+];
+const SLOTS2=[
+ {id:'s10',no:'10',t:'Standar layanan (Star Seller)',w:'Shop Manager > Dashboard, bagian Star Seller. Empat kartu: Message response rate, On-time shipping & tracking, Average review rating, Case rate',tag:'req',img:'contoh/10-standar.jpg',
+  ask:'Ini halaman standar layanan atau Star Seller di Etsy. Ambil: message_response_rate_pct, on_time_shipping_pct, average_review_rating, case_count (jumlah case, angka saja), period (teks periode penilaian bila terlihat, jika tidak null).'}
+];
+const ALL=[...SLOTS,...SLOTS2];
+const KURS={v:__KURS__,d:'__KURS_TANGGAL__'};
+const REQ=['s01','s02','s04','s05','s06','s07','s10'];
+const PAY=[
+ ['p_current','Current (Rp)'],['p_pending','Pending (Rp)'],['p_reserve','Reserve (Rp)'],
+ ['p_fees','Fees bulan ini (Rp)'],['p_marketing','Marketing (Rp)'],['p_net','Net profit bulan ini (Rp)']
+];
+const LBL={periode:'Periode',period:'Periode',views:'Views',visits:'Visits',orders:'Orders',revenue:'Revenue',currency:'Mata uang',start_date:'Tanggal awal',end_date:'Tanggal akhir',conversion_rate_pct:'Conversion rate (%)',clicks:'Clicks',spend:'Spend',roas:'ROAS',keyword:'Kata kunci',searches:'Searches',search_results:'Pesaing',page:'Halaman'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lbl=k=>LBL[k]||k.replace(/_yoy_pct$/,' YoY (%)').replace(/_pct$/,' (%)').replace(/_/g,' ');
+const KEY='etsy-eval-v1';
+let S={data:{},manual:{}};try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+if(S.manual.m_open&&!S.manual.p_open){S.manual.p_open=S.manual.m_open}delete S.manual.m_open;delete S.manual.p_sales;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const fmt=n=>Math.round(n).toLocaleString('id-ID');
+const kursV=()=>Number(S.manual.p_kurs??KURS.v)||0;
+const openIdr=()=>(Number(S.manual.p_open)||0)*kursV();
+const openRp=()=>openIdr()?'Rp'+fmt(openIdr()):'–';
+const guarPct=()=>{const o=openIdr();if(!o)return null;const s=['p_current','p_pending','p_reserve'].reduce((a,k)=>a+(Number(S.manual[k])||0),0);return Math.round(s/o*100)};
+const guar=()=>{const g=guarPct();return g===null?'–':`${fmt(g)}% · ${g<30?'Tidak aman':g<50?'Cukup aman':'Aman'}`};
+const thumbs={};const busy={};const errs={};
+let samplerP=null;const sampler=()=>samplerP||(samplerP=(window.claude?.use?window.claude.use('sample'):Promise.resolve(null)));
+
+function slotHTML(s){
+ const [tag,bg,fg]=T[s.tag];const d=S.data[s.id];
+ let body='';
+ if(s.manual){
+  body=`<div class="res wait" style="gap:10px"><p style="font-size:12px">Demi keamanan, halaman ini tidak diunggah. Salin angkanya di sini. Total order berjalan diisi dalam dolar, lalu diubah ke Rupiah dengan kurs di bawah (kurs ${KURS.d}). <a href="https://www.google.com/search?q=kurs+dollar+ke+rupiah+hari+ini">Cek kurs hari ini</a></p>
+  <div class="kv">${PAY.map(([k,l])=>`<label for="${k}">${l}</label><input id="${k}" data-man="${k}" type="number" inputmode="numeric" min="0" value="${esc(S.manual[k]??'')}">`).join('')}
+  <label for="p_open">Total order berjalan, belum dikirim (USD)</label><input id="p_open" data-man="p_open" type="number" inputmode="decimal" min="0" step="any" value="${esc(S.manual.p_open??'')}">
+  <label for="p_kurs">Kurs 1 USD (Rp)</label><input id="p_kurs" data-man="p_kurs" type="number" inputmode="numeric" min="0" value="${esc(S.manual.p_kurs??KURS.v)}">
+  <span>Order berjalan dalam Rupiah</span><b id="openRp" style="font-size:14px">${openRp()}</b>
+  <span>Prosentase kas yang digaransikan ke Etsy</span><b id="guar" style="font-size:14px">${guar()}</b>
+  <label for="p_dep">Jadwal deposit</label><select id="p_dep" data-man="p_dep" style="height:36px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)">${['Monthly','Weekly','Daily'].map(o=>`<option${S.manual.p_dep===o?' selected':''}>${o}</option>`).join('')}</select>
+  <label for="p_bank">Bulan ini atau bulan kemarin, apakah ada notifikasi Update your bank di Payment account?</label><select id="p_bank" data-man="p_bank" style="height:36px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)">${['Tidak','Ya'].map(o=>`<option${S.manual.p_bank===o?' selected':''}>${o}</option>`).join('')}</select></div></div>`;
+ }else{
+  const th=(thumbs[s.id]||[]).map(u=>`<img src="${u}" alt="Screenshot yang diunggah">`).join('');
+  if(busy[s.id]) body=`<div class="res wait"><b>Claude sedang membaca screenshot…</b>${th?`<div class="thumbs">${th}</div>`:''}</div>`;
+  else if(errs[s.id]) body=`<div class="res err"><b>Belum terbaca</b><span>${esc(errs[s.id])}</span></div>`;
+  if(d&&!busy[s.id]) body+=resultHTML(s,d,th);
+  if(!busy[s.id]) body+=`<label class="drop" data-drop="${s.id}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/></svg>${d?(s.multi?'Tambah atau ganti screenshot':'Ganti screenshot'):'Unggah screenshot'}<input type="file" accept="image/png,image/jpeg,image/webp" ${s.multi?'multiple':''} data-file="${s.id}" style="position:absolute;width:1px;height:1px;opacity:0"></label>`;
+ }
+ return `<article class="card slot" id="${s.id}"><div class="top"><span class="no">${s.no}</span><span class="pill" style="background:${bg};color:${fg}">${tag}</span></div>
+ <div><h3 style="font-size:16px">${s.t}</h3><p class="where">${s.w}</p></div>
+ <figure><figcaption>${s.manual?'Lokasi angka yang perlu disalin (angka disamarkan)':'Contoh screenshot yang benar'}</figcaption><img src="${s.img}" alt="Contoh screenshot ${s.t}" loading="lazy"></figure>${body}</article>`;
+}
+function resultHTML(s,d,th){
+ const sc=Object.entries(d).filter(([k,v])=>v===null||typeof v!=='object');
+ const arr=Object.entries(d).filter(([k,v])=>Array.isArray(v)&&v.length);
+ const kv=sc.map(([k,v])=>`<label for="${s.id}-${k}">${esc(lbl(k))}</label><input id="${s.id}-${k}" data-edit="${s.id}" data-k="${esc(k)}" value="${esc(v??'')}">`).join('');
+ const tabs=arr.map(([k,v])=>{const cols=Object.keys(v[0]||{}).slice(0,6);return `<details><summary>${esc(lbl(k))}: ${v.length} baris</summary><div class="scroll"><table class="mini"><thead><tr>${cols.map(c=>`<th scope="col">${esc(lbl(c))}</th>`).join('')}</tr></thead><tbody>${v.slice(0,40).map(r=>`<tr>${cols.map(c=>`<td>${esc(r[c])}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`}).join('');
+ return `<div class="res ok"><b>Terbaca. Cek angkanya:</b>${th?`<div class="thumbs">${th}</div>`:''}${kv?`<div class="kv">${kv}</div>`:''}${tabs}
+ <div class="acts"><button class="btn" type="button" data-clear="${s.id}">Hapus</button></div></div>`;
+}
+const box=document.getElementById('slots');
+const box2=document.getElementById('slots2');const zone=document.getElementById('p-upload');
+function render(){box.innerHTML=SLOTS.map(slotHTML).join('');box2.innerHTML=SLOTS2.map(slotHTML).join('');status()}
+function renderOne(id){const s=ALL.find(x=>x.id===id);const el=document.getElementById(id);if(el)el.outerHTML=slotHTML(s);status()}
+
+
+function status(){
+ const done=REQ.filter(id=>id==='s06'?['p_current','p_open'].every(k=>S.manual[k]!==undefined&&S.manual[k]!==''):!!S.data[id]);
+ document.getElementById('progTxt').textContent=`${done.length} dari ${REQ.length}`;
+ document.getElementById('progBar').style.width=`${Math.round(done.length/REQ.length*100)}%`;
+ const miss=ALL.filter(s=>REQ.includes(s.id)&&!done.includes(s.id)).map(s=>s.t);
+ const mt=document.getElementById('missTitle'),mx=document.getElementById('missText');
+ if(!miss.length){mt.textContent='Semua data wajib sudah ada';mx.textContent='Opsional: Marketplace Insights, Etsy Ads (wajib kalau beriklan), dan Stats bulan lalu untuk strategi iklan.'}
+ else{mt.textContent=`Masih kurang ${miss.length} data wajib`;mx.textContent=`${miss.join(', ')}. Evaluasi tetap bisa dimulai, bagian yang datanya kosong ditandai.`}
+}
+
+async function shrink(file){
+ const url=URL.createObjectURL(file);const img=new Image();img.src=url;await img.decode();
+ const k=Math.min(1,1800/img.naturalWidth);if(k===1&&file.size<2.5e6)return {blob:file,url};
+ const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+ const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.88));return {blob,url};
+}
+function parseJSON(txt){const m=String(txt||'').match(/\{[\s\S]*\}/);if(!m)throw new Error('Jawaban tidak berisi data.');return JSON.parse(m[0])}
+async function readSlot(id,files){
+ const s=ALL.find(x=>x.id===id);const sample=await sampler();
+ if(!sample){errs[id]='Fitur membaca screenshot tidak tersedia di tampilan ini. Buka halaman ini di Claude.';renderOne(id);return}
+ busy[id]=true;delete errs[id];
+ const imgs=[];thumbs[id]=[];
+ for(const f of files){try{const r=await shrink(f);imgs.push(r.blob);thumbs[id].push(r.url)}catch(e){}}
+ renderOne(id);
+ try{
+  const lim=await sample.limits?.().catch(()=>null);if(lim&&lim.images===false)throw {message:'Akun ini belum bisa mengirim gambar ke Claude.'};
+  const results=[];
+  for(const b of imgs){
+   const prompt=`Kamu membaca screenshot dari Etsy Shop Manager untuk evaluasi toko. ${s.ask}\nAturan: jawab HANYA satu objek JSON valid tanpa teks lain. Angka ditulis sebagai number tanpa simbol mata uang, tanpa pemisah ribuan, dengan titik untuk desimal. Isi null kalau tidak terlihat. Jangan menebak angka yang tidak ada di gambar, kecuali nilai harian dari grafik yang memang diperkirakan.`;
+   let v;try{v=await sample.json(prompt,{images:[b],modelTier:'default'})}catch(e){if(e&&e.code)throw e;const r=await sample(prompt,{images:[b],modelTier:'default'});v=parseJSON(r.text)}
+   if(typeof v==='string')v=parseJSON(v);results.push(v);
+  }
+  let d=results[0]||{};
+  if(s.multi&&results.length>1){const key=id==='s05'?'rows':'orders';d={...results[0],[key]:results.flatMap((r,i)=>(r[key]||[]).map(x=>id==='s05'?{...x,rank:(r.page?(r.page-1)*10:i*10)+(x.rank||0)}:x))};delete d.page}
+  else if(id==='s05'&&d.page>1&&Array.isArray(d.rows))d.rows=d.rows.map(x=>({...x,rank:(d.page-1)*10+(x.rank||0)}));
+  S.data[id]=d;save();
+ }catch(e){
+  errs[id]=e?.code==='not_granted'?'Izin membaca dengan Claude belum diberikan. Coba unggah lagi dan setujui permintaannya.':e?.code==='rate_limited'?'Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.':(e?.message||'Gagal membaca. Coba screenshot yang lebih jelas.');
+ }
+ busy[id]=false;renderOne(id);
+}
+
+zone.addEventListener('change',e=>{const f=e.target.closest('[data-file]');if(f&&f.files.length)readSlot(f.dataset.file,[...f.files]);const m=e.target.closest('[data-man]');if(m){S.manual[m.dataset.man]=m.value;save();status()}});
+zone.addEventListener('input',e=>{const t=e.target;if(t.dataset.edit){const v=t.value.trim(),n=Number(v);S.data[t.dataset.edit][t.dataset.k]=v===''?null:(isNaN(n)?v:n);save()}else if(t.dataset.man){S.manual[t.dataset.man]=t.value;save();status();const o=document.getElementById('openRp');if(o)o.textContent=openRp();const g=document.getElementById('guar');if(g)g.textContent=guar()}});
+zone.addEventListener('click',e=>{const c=e.target.closest('[data-clear]');if(c){delete S.data[c.dataset.clear];delete thumbs[c.dataset.clear];save();renderOne(c.dataset.clear)}});
+zone.addEventListener('dragover',e=>{const d=e.target.closest('[data-drop]');if(d){e.preventDefault();d.classList.add('over')}});
+zone.addEventListener('dragleave',e=>{const d=e.target.closest('[data-drop]');if(d)d.classList.remove('over')});
+zone.addEventListener('drop',e=>{const d=e.target.closest('[data-drop]');if(!d)return;e.preventDefault();d.classList.remove('over');const fs=[...e.dataTransfer.files].filter(f=>f.type.startsWith('image/'));const s=SLOTS.find(x=>x.id===d.dataset.drop);if(fs.length)readSlot(s.id,s.multi?fs:fs.slice(0,1))});
+
+const out=document.getElementById('out'),dump=document.getElementById('dump');
+document.getElementById('go').addEventListener('click',()=>{
+ dump.textContent=JSON.stringify({kurs_rp_per_usd:kursV()||null,order_berjalan_usd:Number(S.manual.p_open)||null,order_berjalan_rp:Math.round(openIdr())||null,saldo_jaminan_pct:guarPct(),screenshot:S.data,manual:S.manual},null,2);
+ out.style.display='flex';out.scrollIntoView({behavior:'smooth',block:'start'});
+});
+document.getElementById('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(dump.textContent);e.target.textContent='Tersalin'}catch(err){e.target.textContent='Gagal menyalin'}});
+render();
+}
+
+document.querySelectorAll('.tabs a').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();const id=a.dataset.tab;if(!id)return;document.querySelectorAll('.tabs a[data-tab]').forEach(x=>{const on=x===a;x.classList.toggle('on',on);on?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current');document.getElementById(x.dataset.tab).hidden=!on});window.scrollTo(0,0)}));
+</script>
+<script type="application/json" id="skills">__SKILLS_JSON__</script>
+<script>
+(()=>{
+const SK=JSON.parse(document.getElementById('skills').textContent);
+const TK='etsy-tools-v1';let TS={in:{},chat:{seo:[],cs:[]}};try{TS=Object.assign(TS,JSON.parse(localStorage.getItem(TK)||'{}'))}catch(e){}
+const tsave=()=>{try{localStorage.setItem(TK,JSON.stringify(TS))}catch(e){}};
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function inl(s){return s.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\s][^*]*)\*/g,'$1<i>$2</i>')}
+function md(src){
+ const L=E(src).split('\n');let h='',i=0;
+ while(i<L.length){const l=L[i];
+  if(/^```/.test(l)){let c=[];i++;while(i<L.length&&!/^```/.test(L[i]))c.push(L[i++]);i++;h+=`<pre><code>${c.join('\n')}</code></pre>`;continue}
+  let m;
+  if(m=l.match(/^(#{1,4})\s+(.*)/)){h+=`<h${m[1].length+1>4?4:m[1].length+1}>${inl(m[2])}</h${m[1].length+1>4?4:m[1].length+1}>`;i++;continue}
+  if(/^\s*\|.*\|\s*$/.test(l)){let rows=[];while(i<L.length&&/^\s*\|.*\|\s*$/.test(L[i]))rows.push(L[i++]);rows=rows.filter(r=>!/^\s*\|[\s:|-]+\|\s*$/.test(r)).map(r=>r.trim().slice(1,-1).split('|').map(c=>inl(c.trim())));
+   h+='<table>'+rows.map((r,k)=>'<tr>'+r.map(c=>k?`<td>${c}</td>`:`<th scope="col">${c}</th>`).join('')+'</tr>').join('')+'</table>';continue}
+  if(/^\s*[-*]\s+/.test(l)){let it=[];while(i<L.length&&/^\s*[-*]\s+/.test(L[i]))it.push(L[i++].replace(/^\s*[-*]\s+/,''));h+='<ul>'+it.map(x=>`<li>${inl(x)}</li>`).join('')+'</ul>';continue}
+  if(/^\s*\d+[.)]\s+/.test(l)){let it=[];while(i<L.length&&/^\s*\d+[.)]\s+/.test(L[i]))it.push(L[i++].replace(/^\s*\d+[.)]\s+/,''));h+='<ol>'+it.map(x=>`<li>${inl(x)}</li>`).join('')+'</ol>';continue}
+  if(/^&gt;\s?/.test(l)){let it=[];while(i<L.length&&/^&gt;\s?/.test(L[i]))it.push(L[i++].replace(/^&gt;\s?/,''));h+=`<blockquote>${it.map(inl).join('<br>')}</blockquote>`;continue}
+  if(/^\s*(---|\*\*\*)\s*$/.test(l)){h+='<hr style="border:0;border-top:1px solid var(--line)">';i++;continue}
+  if(!l.trim()){i++;continue}
+  let p=[];while(i<L.length&&L[i].trim()&&!/^(```|#{1,4}\s|\s*\||\s*[-*]\s|\s*\d+[.)]\s|&gt;)/.test(L[i]))p.push(L[i++]);
+  if(!p.length)p.push(L[i++]);h+=`<p>${p.map(inl).join('<br>')}</p>`;
+ }return h}
+const PRE='Kamu adalah Claude yang sedang menjalankan skill dari plugin Etsy Seller Kit di sebuah halaman web. Ikuti instruksi skill di bawah persis seperti saat pengguna memakainya di chat Claude, termasuk langkah, aturan, cek, dan format sajian hasilnya. Kamu tidak bisa menjalankan Python. Untuk langkah cek otomatis, pakai alat cek_teks untuk menghitung karakter dan kata, lalu lakukan sisa pengecekan sendiri dan perbaiki temuan sebelum menyajikan hasil. Jangan bertanya balik kecuali benar-benar tidak bisa dikerjakan. Kalau ada data yang kurang, buat asumsi wajar lalu sebutkan singkat di akhir. Jawab dengan Markdown.';
+const tools=[{name:'cek_teks',description:'Menghitung jumlah karakter (termasuk spasi) dan kata untuk tiap teks. Pakai untuk cek panjang judul (maks 140), tag (maks 20), dan alt text (maks 250, target 230).',inputSchema:{type:'object',properties:{teks:{type:'array',items:{type:'string'}}},required:['teks']},execute:({teks})=>(teks||[]).slice(0,40).map(t=>({teks:String(t).slice(0,80),karakter:String(t).length,kata:String(t).trim()?String(t).trim().split(/\s+/).length:0}))}];
+function firstMsg(k){
+ const v=n=>(TS.in[n]||'').trim();
+ if(k==='seo'){
+  const on=[...document.querySelectorAll('[data-sk]:checked')].map(x=>x.dataset.sk);
+  if(!on.length)throw new Error('Pilih minimal satu: Judul, Tag, atau Alt text.');
+  if(!v('seo_prod'))throw new Error('Isi dulu Tentang produk.');
+  const names={judul:'judul',tag:'13 tag',alt:'10 alt text'};
+  return `${PRE}\n\n${on.map(s=>`===== SKILL: ${s.toUpperCase()} =====\n${SK[s]}`).join('\n\n')}\n\n===== PERMINTAAN PENGGUNA =====\nBuatkan SEO listing Etsy untuk produk ini: ${on.map(s=>names[s]).join(', ')}. Kerjakan berurutan (judul dulu, lalu tag dan alt text mengikuti judul), dengan bagian terpisah untuk tiap hasil.\n\nTentang produk:\n${v('seo_prod')}`;
+ }
+ if(!v('cs_chat'))throw new Error('Tempel dulu chat dari client.');
+ return `${PRE}\n\n===== SKILL: CS ETSY =====\n${SK.cs}\n\n===== PERMINTAAN PENGGUNA =====\nBantu balas chat client Etsy ini.\n\nChat client:\n${v('cs_chat')}\n\nInfo tambahan dari penjual:\n${v('cs_info')||'(tidak ada)'}`;
+}
+function draw(k){
+ const log=document.getElementById('log-'+k);const c=TS.chat[k];
+ log.innerHTML=c.map((m,i)=>i===0?'':m.role==='user'?`<div class="msg u">${E(m.content)}</div>`:`<div class="msg a" data-i="${i}">${m.content?md(m.content):'<span class="thinking">Claude sedang menulis…</span>'}${m.content&&!m.live?`<div class="acts"><button class="btn" type="button" data-copy="${k}:${i}">Salin</button></div>`:''}</div>`).join('');
+ document.getElementById('fol-'+k).hidden=!(c.length&&!c.some(m=>m.live));
+}
+let busyT={};
+async function ask(k){
+ if(busyT[k])return;const sample=window.claude?.use?await window.claude.use('sample'):null;
+ const log=document.getElementById('log-'+k);
+ if(!sample){log.innerHTML='<div class="res err">Fitur ini butuh halaman dibuka di Claude.</div>';return}
+ busyT[k]=true;document.querySelectorAll(`[data-run="${k}"],[data-send="${k}"]`).forEach(b=>b.disabled=true);
+ const c=TS.chat[k];const msgs=c.map(m=>({role:m.role,content:m.content}));
+ const a={role:'assistant',content:'',live:true};c.push(a);draw(k);
+ let raf=0;
+ try{
+  const r=await sample(msgs,{modelTier:'default',cache:false,tools,onText:({text})=>{a.content=text;if(!raf)raf=requestAnimationFrame(()=>{raf=0;const el=log.querySelector(`[data-i="${c.length-1}"]`);if(el)el.innerHTML=md(a.content)})}});
+  a.content=r.text||a.content;if(r.truncated)a.content+='\n\n_(Jawaban terpotong. Ketik "lanjutkan" untuk melanjutkan.)_';
+ }catch(e){
+  a.content=(e?.text?e.text+'\n\n':'')+'_'+(e?.code==='not_granted'?'Izin memakai Claude belum diberikan. Klik Jalankan lagi lalu setujui.':e?.code==='rate_limited'?'Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.':(e?.message||'Gagal mendapat jawaban.'))+'_';
+ }
+ delete a.live;busyT[k]=false;tsave();draw(k);
+ document.querySelectorAll(`[data-run="${k}"],[data-send="${k}"]`).forEach(b=>b.disabled=false);
+}
+document.querySelectorAll('[data-in]').forEach(t=>{t.value=TS.in[t.dataset.in]||'';t.addEventListener('input',()=>{TS.in[t.dataset.in]=t.value;tsave()})});
+['seo','cs'].forEach(draw);
+document.addEventListener('click',async e=>{
+ const r=e.target.closest('[data-run]');
+ if(r){const k=r.dataset.run;try{TS.chat[k]=[{role:'user',content:firstMsg(k)}];ask(k)}catch(err){document.getElementById('log-'+k).innerHTML=`<div class="res err">${E(err.message)}</div>`}return}
+ const s=e.target.closest('[data-send]');
+ if(s){const k=s.dataset.send;const ta=document.querySelector(`[data-fol="${k}"]`);const q=ta.value.trim();if(!q||!TS.chat[k].length)return;TS.chat[k].push({role:'user',content:q});ta.value='';ask(k);return}
+ const x=e.target.closest('[data-reset]');
+ if(x){const k=x.dataset.reset;if(busyT[k])return;TS.chat[k]=[];tsave();draw(k);return}
+ const cp=e.target.closest('[data-copy]');
+ if(cp){const [k,i]=cp.dataset.copy.split(':');try{await navigator.clipboard.writeText(TS.chat[k][i].content);cp.textContent='Tersalin'}catch(err){cp.textContent='Gagal menyalin'}}
+});
+document.addEventListener('keydown',e=>{const t=e.target.closest('[data-fol]');if(t&&e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();document.querySelector(`[data-send="${t.dataset.fol}"]`).click()}});
+})();
+</script>
+</body>
+</html>
