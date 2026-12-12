@@ -208,15 +208,14 @@ const ALL=[...SLOTS,...SLOTS2];
 const KURS={v:__KURS__,d:'__KURS_TANGGAL__'};
 const REQ=['s01','s02','s04','s05','s06','s07','s10'];
 const PAY=[
- ['p_current','Current (Rp)'],['p_pending','Pending (Rp)'],['p_reserve','Reserve (Rp)'],
- ['p_fees','Fees bulan ini (Rp)'],['p_marketing','Marketing (Rp)'],['p_net','Net profit bulan ini (Rp)']
+ ['p_current','Current (Rp)'],['p_pending','Pending (Rp)'],['p_reserve','Reserve (Rp)<br><span style="font-size:12px;color:var(--mute)">Jika tidak ada, kosongkan</span>']
 ];
 const LBL={periode:'Periode',period:'Periode',views:'Views',visits:'Visits',orders:'Orders',revenue:'Revenue',currency:'Mata uang',start_date:'Tanggal awal',end_date:'Tanggal akhir',conversion_rate_pct:'Conversion rate (%)',clicks:'Clicks',spend:'Spend',roas:'ROAS',keyword:'Kata kunci',searches:'Searches',search_results:'Pesaing',page:'Halaman'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lbl=k=>LBL[k]||k.replace(/_yoy_pct$/,' YoY (%)').replace(/_pct$/,' (%)').replace(/_/g,' ');
 const KEY='etsy-eval-v1';
 let S={data:{},manual:{}};try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
-if(S.manual.m_open&&!S.manual.p_open){S.manual.p_open=S.manual.m_open}delete S.manual.m_open;delete S.manual.p_sales;
+if(S.manual.m_open&&!S.manual.p_open){S.manual.p_open=S.manual.m_open}delete S.manual.m_open;delete S.manual.p_sales;['p_fees','p_marketing','p_net'].forEach(k=>delete S.manual[k]);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const fmt=n=>Math.round(n).toLocaleString('id-ID');
 const kursV=()=>Number(S.manual.p_kurs??KURS.v)||0;
@@ -407,8 +406,10 @@ function evaluate(){
    const kas=['p_current','p_pending','p_reserve'].reduce((a,k)=>a+(Number(M[k])||0),0);
    n.push(`Kas Rp${fmt(kas)} (current Rp${fmt(Number(M.p_current)||0)}, pending Rp${fmt(Number(M.p_pending)||0)}, reserve Rp${fmt(Number(M.p_reserve)||0)}) dibagi total order berjalan $${dec(Number(M.p_open)||0,2)} × kurs Rp${fmt(kursV())} = Rp${fmt(openIdr())}.`);
    n.push('Di bawah 30% tidak aman, 30 sampai 50% cukup aman, 50% ke atas aman.');
-   if(g<50)n.push('Tahan penarikan dana sampai order berjalan selesai, supaya Etsy punya jaminan.');
-   const np=num(M.p_net),sales=revenue!==null?revenue*kursV():null;if(np!==null&&sales&&np/sales>.3&&g<30)n.push('Net profit tinggi tapi kas rendah: dana sudah ditarik, jadi jaminan untuk order berjalan lemah.')}
+   if(g<30){const target=Math.ceil(openIdr()*0.4),kurang=Math.max(0,target-kas);
+    n.push('<b>Jangan beriklan dulu</b> sampai kas aman. Iklan menambah order baru, sementara jaminan untuk order yang sudah berjalan belum cukup.');
+    n.push(`<b>Ubah jadwal deposit ke Monthly</b> sampai kas minimal <b>Rp${fmt(target)}</b> (40% dari order berjalan). Saat ini kurang Rp${fmt(kurang)}.`)}
+   else if(g<50)n.push('Tahan penarikan dana sampai order berjalan selesai, supaya Etsy punya jaminan.');}
   else n.push('Isi current, pending, reserve, dan total order berjalan di kotak Payment account.');
   A.kas={t:'Prosentase kas yang digaransikan ke Etsy',st,val,n,exp:true}}
  // 7 rekening
@@ -417,10 +418,8 @@ function evaluate(){
   if(dep==='Daily'){ss.push('waspada');n.push('Jadwal deposit harian. Tarik dana bulanan saja. Penarikan kecil (di bawah Rp28.000) bisa ditolak bank, lalu Etsy meminta Update your bank dan traffic bisa turun.')}else{ss.push('baik');n.push(`Jadwal deposit ${dep}.`)}
   val.push(`Deposit ${dep}`);
   if(bank==='Ya'){ss.push('bahaya');n.push('Ada notifikasi Update your bank. Selesaikan secepatnya, karena selama proses ini traffic bisa turun.');val.push('Ada Update your bank')}
-  const fees=num(M.p_fees),sales=revenue!==null?revenue*kursV():null;
-  if(fees!==null&&sales){const fp=fees/sales*100;n.push(`Fees Rp${fmt(fees)} = ${dec(fp)}% dari sales (revenue Stats × kurs).`);if(fp>10){ss.push('waspada');n.push('Fees di atas 10% dari sales: cek biaya iklan, Offsite Ads, dan biaya listing ulang.')}}
-  const payEmpty=[M.p_current,M.p_fees,M.p_dep,M.p_bank].every(x=>x===undefined||x===null||x==='');
-  A.rekening={t:'Rekening dan biaya',st:payEmpty?'kosong':worst(ss),val:val.join(', '),n,exp:true}}
+  const payEmpty=[M.p_current,M.p_dep,M.p_bank].every(x=>x===undefined||x===null||x==='');
+  A.rekening={t:'Rekening',st:payEmpty?'kosong':worst(ss),val:val.join(', '),n,exp:true}}
  // 8 tren & niche
  {const n=[];let st='kosong',val='–';
   if(s08){const ch=num(s08.searches_change_pct),down=(ch!==null&&ch<0)||s08.avg7_direction==='turun';st=down?'waspada':'baik';

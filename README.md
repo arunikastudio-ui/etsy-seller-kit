@@ -108,7 +108,7 @@ Kalau Anda memperbaiki judul listing yang sudah laris, ubah sesedikit mungkin, l
 
 ## Catatan versi
 
-- **2.5.1**: laporan iklan di halaman evaluasi memberi alasan untuk setiap saran, membaca mode budget harian (isi budget $ per hari di kotak Etsy Ads), dan mendeteksi budget yang habis dipakai satu iklan. Kotak prosentase kas menampilkan angka yang dipakai. Screenshot Orders hanya sampel untuk mengecek jenis order (digital atau fisik) dan umurnya, dengan arahan per order.
+- **2.5.1**: laporan iklan di halaman evaluasi memberi alasan untuk setiap saran, membaca mode budget harian (isi budget $ per hari di kotak Etsy Ads), dan mendeteksi budget yang habis dipakai satu iklan. Kotak prosentase kas menampilkan angka yang dipakai. Screenshot Orders hanya sampel untuk mengecek jenis order (digital atau fisik) dan umurnya, dengan arahan per order. Kalau kas di bawah 30%, laporan menyarankan berhenti iklan dulu dan deposit Monthly sampai kas mencapai 40%. Isian fees, marketing, dan net profit dihapus.
 - **2.5.0**: skill baru formula-evaluasi-akun-etsy. Claude membuat halaman Evaluasi akun Etsy pribadi berisi review akun dari screenshot, tab SEO dan CSing yang memakai skill terbaru di plugin, dan tab Metode.
 - **2.4.1**: formula judul, tag, dan alt text tidak lagi memakai kata gaya yang tidak pasti ada di setiap hasil (*Chibi*, *Cute*, *Kawaii*). Kata personalisasi di Blok 1 cukup satu kata, jadi *Hand Drawn* diganti *Original*. Contoh judul, tag, dan alt text diperbarui.
 - **2.4.0**: skill baru formula-cs-etsy untuk membalas chat client: 2 strategi dengan bubble chat dan cabang jika-maka, peta upselling per momen, follow up maksimal 2×, dan cek aturan Messages Etsy.
