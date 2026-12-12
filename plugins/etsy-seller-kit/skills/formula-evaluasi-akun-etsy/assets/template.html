@@ -193,7 +193,7 @@ const SLOTS=[
  {id:'s05',no:'05',t:'Listings',w:'Stats > tabel Listings. Boleh beberapa gambar: halaman 1, 2, dan seterusnya',tag:'req',img:'contoh/05-listings.jpg',multi:true,
   ask:'Ini tabel Listings di Stats Etsy. Ambil: page (nomor halaman yang aktif di bawah tabel bila terlihat, jika tidak null), rows: array {rank (urutan di halaman ini mulai 1), title, views, favorites, orders, revenue, status}.'},
  {id:'s06',no:'06',t:'Payment account',w:'Shop Manager > Finances > Payment account',tag:'man',img:'contoh/06-payment.jpg',manual:true},
- {id:'s07',no:'07',t:'Orders',w:'Orders & Shipping, order yang belum selesai. Sampel saja cukup',tag:'req',img:'contoh/07-orders.jpg',multi:true,
+ {id:'s07',no:'07',t:'Orders',w:'Orders & Shipping, order yang belum selesai. Sampel saja cukup, dipakai untuk mengecek jenis order (digital atau fisik) dan umurnya. Tidak dipakai untuk menghitung kas',tag:'req',img:'contoh/07-orders.jpg',multi:true,
   ask:'Ini halaman Orders Etsy. Ambil orders: array {order_no, total, coupon, product, ordered_date (YYYY-MM-DD), kind ("ship_by" bila ada tanggal Ship by, "digital" bila Digital delivery atau No estimate), ship_by_date (YYYY-MM-DD atau null)}. JANGAN sertakan nama pembeli, nama penerima, atau alamat.'},
  {id:'s08',no:'08',t:'Marketplace Insights',w:'Marketing > Marketplace Insights, kata kunci produk terlaris di toko',tag:'opt',img:'contoh/08-insights.jpg',
   ask:'Ini halaman Marketplace Insights Etsy. Ambil: keyword, period, searches, searches_change_pct, search_results, chart_low (teks tanggal dan nilai kira-kira), chart_peak (teks tanggal dan nilai kira-kira), chart_end (teks kondisi di ujung grafik), avg7_direction ("naik","turun","datar"), similar: array {term, searches, search_results}. Abaikan label conversion rate.'},
@@ -362,19 +362,33 @@ function evaluate(){
   if(oy!==null&&ry!==null&&oy>0&&ry<0)n.push('Order naik tapi revenue turun: biasanya toko kurang dipercaya di produk mahal karena telat, refund, atau cancel, sehingga Etsy menaikkan produk yang lebih murah.');
   if(Array.isArray(s05?.rows)){const up=s05.rows.filter(r=>num(r.orders)>0&&num(r.orders)>=num(r.favorites));if(up.length)n.push(`Tanda upselling bagus (orders sama atau lebih dari favorites): ${up.slice(0,3).map(r=>esc(String(r.title||'').slice(0,40))).join('; ')}.`)}
   A.omzet={t:'Order dan revenue',st:orders===null?'kosong':'info',val:revenue!==null?'$'+dec(revenue,2):'–',n}}
- // 4 kesehatan order
+ // 4 kesehatan order (screenshot Orders hanya sampel, tidak masuk rumus kas)
  {const n=[],rows=[];let st='kosong',val='–';const T0=today();
   const list=Array.isArray(s07?.orders)?s07.orders:[];
-  for(const o of list){let s='aman',why='';
+  for(const o of list){let s='aman',why='',todo='',jenis='Digital';
    const od=toDate(o.ordered_date),sb=toDate(o.ship_by_date);
-   if(o.kind==='ship_by'&&sb){const d=Math.round((sb-T0)/DAY);s=d<=0?'telat':d===1?'hampir telat':'aman';why=d<=0?'Ship today atau lewat':d===1?'Ship by besok':`Ship by ${tgl(sb)}`}
-   else if(od){const d=Math.round((T0-od)/DAY);s=d<=7?'aman':d<28?'waspada':'bahaya';why=`${d} hari berjalan`}
-   else why='tanggal tidak terbaca';
-   rows.push({no:o.order_no,prod:o.product,s,why})}
+   if(o.kind==='ship_by'){jenis='Fisik';
+    if(sb){const d=Math.round((sb-T0)/DAY);
+     if(d<=0){s='telat';why=d<0?`Lewat Ship by ${tgl(sb)}`:'Ship today';todo='Kirim hari ini dan masukkan tracking.'}
+     else if(d===1){s='hampir telat';why='Ship by besok';todo='Siapkan hari ini, kirim paling lambat besok.'}
+     else{why=`Ship by ${tgl(sb)}`;todo='Aman, kirim sebelum tanggal Ship by.'}}
+    else{why='Tanggal Ship by tidak terbaca';todo='Cek tanggal Ship by di Etsy.'}}
+   else if(od){const d=Math.round((T0-od)/DAY);
+    if(d<=7){why=`${d} hari berjalan`;todo='Aman. Kirim progres ke pembeli supaya tetap tenang.'}
+    else if(d<28){s='waspada';why=`${d} hari berjalan, lewat 1 minggu`;todo='Prioritaskan order ini dan kabari pembeli perkiraan selesainya.'}
+    else{s='bahaya';why=`${d} hari berjalan, 4 minggu atau lebih`;todo='Selesaikan dan kirim secepatnya. Order selama ini bisa menurunkan traffic.'}}
+   else{why='Tanggal order tidak terbaca';todo='Cek tanggal order di Etsy.'}
+   rows.push({no:o.order_no,prod:o.product,jenis,s,why,todo})}
   if(list.length){const bad=rows.filter(r=>r.s==='telat'||r.s==='bahaya').length,warn=rows.filter(r=>r.s==='waspada'||r.s==='hampir telat').length;
-   st=bad?'bahaya':warn?'waspada':'baik';val=`${rows.length} order dicek: ${bad} bahaya, ${warn} waspada`;
-   n.push('Order digital: sampai 1 minggu aman, 2 sampai 3 minggu waspada, 4 minggu ke atas bahaya. Satu order telat sudah cukup untuk menurunkan traffic.');
+   const fis=rows.filter(r=>r.jenis==='Fisik').length,dig=rows.length-fis;
+   st=bad?'bahaya':warn?'waspada':'baik';val=`Sampel ${rows.length} order: ${bad} bahaya, ${warn} waspada`;
+   n.push(`Jenis order di sampel: ${dig} digital, ${fis} fisik.`);
+   if(dig)n.push('Order digital: sampai 1 minggu aman, 2 sampai 3 minggu waspada, 4 minggu ke atas bahaya.');
+   if(fis){n.push('Order fisik ikut tanggal Ship by: Ship today berarti telat, Ship by besok berarti hampir telat, Ship by tanggal lain berarti aman.');
+    n.push('Kalau produkmu sebenarnya file digital custom, ubah listing-nya jadi made to order digital. Listing fisik butuh tracking dan dihitung di on-time shipping Star Seller.')}
+   n.push('Satu order telat sudah cukup untuk menurunkan traffic.');
    if(bad||warn)n.push('Selesaikan order yang bahaya dan waspada lebih dulu, sebelum menyentuh SEO.')}
+  n.push('Screenshot Orders hanya sampel untuk mengecek jenis dan umur order. Angka kas memakai isian manual di Payment account.');
   A.order={t:'Kesehatan order',st,val,n,rows}}
  // 5 standar layanan
  {const n=[];let st='kosong',val='–';
@@ -491,7 +505,7 @@ function renderReport(){
  const R=evaluate();const A=R.A;
  const head={baik:'Akun sehat',waspada:'Perlu perhatian',bahaya:'Ada masalah serius',kosong:'Data belum cukup'}[R.overall];
  const order=R.prio.filter(k=>A[k]);
- const card=k=>{const a=A[k];return `<article class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><h3 style="font-size:16px">${a.t}</h3>${pill(a.st)}</div><b style="font-size:18px">${a.val}</b><ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mute)">${a.n.map(x=>`<li>${x}</li>`).join('')}</ul>${a.exp?'<p style="font-size:11px;color:var(--accInk)">Berdasarkan pengalaman lapangan, bukan aturan resmi Etsy.</p>':''}${k==='order'&&a.rows.length?`<details><summary>Lihat ${a.rows.length} order</summary><div class="scroll"><table class="mini"><thead><tr><th scope="col">Order</th><th scope="col">Produk</th><th scope="col">Status</th><th scope="col">Keterangan</th></tr></thead><tbody>${a.rows.map(r=>`<tr><td>${esc(r.no)}</td><td>${esc(String(r.prod||'').slice(0,40))}</td><td><b>${esc(r.s)}</b></td><td>${esc(r.why)}</td></tr>`).join('')}</tbody></table></div></details>`:''}${k==='iklan'&&a.rows.length?`<details open><summary>Saran per listing iklan</summary><div class="scroll"><table class="mini"><thead><tr><th scope="col">Listing</th><th scope="col">Strategi</th><th scope="col">Click rate</th><th scope="col">Order</th><th scope="col">Spend</th><th scope="col">Saran</th></tr></thead><tbody>${a.rows.map(r=>`<tr><td>${esc(String(r.title||'').slice(0,40))}</td><td>${esc(r.strategy||'–')}</td><td>${r.r!==null?dec(r.r,2)+'%':'–'}</td><td>${r.o}</td><td>${r.sp?'$'+dec(r.sp,2):'–'}</td><td><b>${esc(r.act)}</b><br><span style="color:var(--mute)">${r.why}</span></td></tr>`).join('')}</tbody></table></div></details>`:''}</article>`};
+ const card=k=>{const a=A[k];return `<article class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><h3 style="font-size:16px">${a.t}</h3>${pill(a.st)}</div><b style="font-size:18px">${a.val}</b><ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mute)">${a.n.map(x=>`<li>${x}</li>`).join('')}</ul>${a.exp?'<p style="font-size:11px;color:var(--accInk)">Berdasarkan pengalaman lapangan, bukan aturan resmi Etsy.</p>':''}${k==='order'&&a.rows.length?`<details open><summary>Lihat ${a.rows.length} order</summary><div class="scroll"><table class="mini"><thead><tr><th scope="col">Order</th><th scope="col">Produk</th><th scope="col">Jenis</th><th scope="col">Status</th><th scope="col">Arahan</th></tr></thead><tbody>${a.rows.map(r=>`<tr><td>${esc(r.no)}</td><td>${esc(String(r.prod||'').slice(0,40))}</td><td>${r.jenis}</td><td><b>${esc(r.s)}</b><br><span style="color:var(--mute)">${esc(r.why)}</span></td><td>${esc(r.todo)}</td></tr>`).join('')}</tbody></table></div></details>`:''}${k==='iklan'&&a.rows.length?`<details open><summary>Saran per listing iklan</summary><div class="scroll"><table class="mini"><thead><tr><th scope="col">Listing</th><th scope="col">Strategi</th><th scope="col">Click rate</th><th scope="col">Order</th><th scope="col">Spend</th><th scope="col">Saran</th></tr></thead><tbody>${a.rows.map(r=>`<tr><td>${esc(String(r.title||'').slice(0,40))}</td><td>${esc(r.strategy||'–')}</td><td>${r.r!==null?dec(r.r,2)+'%':'–'}</td><td>${r.o}</td><td>${r.sp?'$'+dec(r.sp,2):'–'}</td><td><b>${esc(r.act)}</b><br><span style="color:var(--mute)">${r.why}</span></td></tr>`).join('')}</tbody></table></div></details>`:''}</article>`};
  const T0=today();const seo=A.seo;
  const cal=[];
  if(seo.cand.length)cal.push(`<li><b>Hari ini:</b> update judul ${Math.min(10,seo.cand.length)} listing kandidat (maksimal 10 per hari).</li><li><b>${tgl(new Date(T0.getTime()+4*DAY))}:</b> cek listing yang judulnya diubah. Kalau masih tanpa views, ganti judulnya lagi. Kalau sudah ada views, pertahankan.</li>`);
