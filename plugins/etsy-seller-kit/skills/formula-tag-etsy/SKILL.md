@@ -28,13 +28,13 @@ Setiap listing memakai **semua 13 tag**. Bagi slotnya seperti ini supaya tag tid
 |---|---|---|---|
 | Inti produk | 3 | frasa produk dari Blok 1 dan Blok 2 judul | custom vtuber model, live2d anime avatar, fully rigged vtuber |
 | Sinonim dan istilah teknis | 3 | nama lain produk, software, format, fitur | live2d commission, face tracking model, 2d stream character |
-| Gaya | 2 | gaya digabung nama produk | chibi stream avatar, custom chibi art |
+| Gaya | 2 | gaya yang pasti ada di semua hasil, digabung nama produk. Kalau tidak ada, isi dengan fitur atau istilah teknis | stream persona art, custom twitch avatar |
 | Target dan platform | 3 | target "for" listing ini dan platform di pasarnya | vtube studio rig, vtube studio ready, twitch character |
 | Pembeli atau kegunaan lain | 2 | jasa, momen, atau kelompok pembeli yang relevan | anime streamer art, personalized rig |
 
 Jumlah per kelompok boleh bergeser satu slot kalau produknya menuntut (misalnya file 3D printing butuh lebih banyak istilah teknis). Totalnya tetap 13.
 
-Karena setiap kata hanya boleh dipakai di 2 tag (lihat Langkah 3), siapkan dulu **banyak sinonim** untuk kata yang paling sering dipakai. Contoh untuk VTuber: vtuber, live2d, avatar, model, rig, rigged, stream, streamer, persona, character, 2d, chibi, anime, commission, art. Contoh untuk emote: emote, emotes, emoji, sticker, stickers, reaction, badge, icon, pack, set, chat. Rangkai tag dari kumpulan kata itu.
+Karena setiap kata hanya boleh dipakai di 2 tag (lihat Langkah 3), siapkan dulu **banyak sinonim** untuk kata yang paling sering dipakai. Contoh untuk VTuber: vtuber, live2d, avatar, model, rig, rigged, stream, streamer, persona, character, 2d, anime, commission, art. Contoh untuk emote: emote, emotes, emoji, sticker, stickers, reaction, badge, icon, pack, set, chat. Rangkai tag dari kumpulan kata itu.
 
 Semua tag harus **relevan dengan produk**. Jangan memasukkan kata dari niche lain hanya untuk memancing pencarian.
 
@@ -50,6 +50,7 @@ Semua tag harus **relevan dengan produk**. Jangan memasukkan kata dari niche lai
 ### Aturan dalam satu listing
 
 - [ ] **Satu kata paling banyak muncul di 2 tag.** Contoh: kalau *vtuber* sudah ada di *custom vtuber model* dan *fully rigged vtuber*, 11 tag lainnya tidak boleh memuat kata *vtuber* lagi. Pakai sinonim (*live2d*, *avatar*, *stream persona*). Aturan ini berlaku untuk semua kata, termasuk nama produk, platform, dan merek. Kata sambung (*for*, *to*, *with*, *and*, *of*, *the*, *a*, *in*, *on*, *from*) tidak dihitung. Kata yang hurufnya berbeda dihitung kata lain (*stream* dan *streamer*, *emote* dan *emotes*, *rig* dan *rigged*).
+- [ ] **Jangan pakai kata gaya yang tidak pasti ada di setiap hasil**, seperti *chibi*, *cute*, atau *kawaii*. Untuk produk custom, hasilnya mengikuti permintaan pembeli dan tidak selalu bergaya chibi atau imut, jadi tag itu bisa menyesatkan pembeli. Tulis gaya hanya kalau semua hasil karya memang bergaya itu, misalnya *anime* untuk toko yang selalu menggambar anime. Kalau tidak ada gaya yang pasti, pakai slot gaya untuk fitur atau istilah teknis.
 - [ ] **Pakai frasa, bukan satu kata.** Tag satu kata (misalnya *vtuber*, *anime*) membuang slot. Usahakan 2 sampai 3 kata per tag.
 - [ ] **Tidak ada tag yang persis sama.**
 - [ ] **Jangan habiskan tag hanya untuk bentuk jamak atau salah ketik** dari tag lain (*vtuber model* dan *vtuber models*). Pakai slotnya untuk frasa baru.
@@ -145,13 +146,13 @@ Kalau pengguna memperbaiki tag listing yang sudah laris, ganti sedikit saja, mul
 **Custom VTuber Model, Live2D Anime Avatar, Fully Rigged for VTube Studio**
 
 ```
-custom vtuber model, live2d anime avatar, fully rigged vtuber, vtube studio rig, live2d commission, chibi stream avatar, face tracking model, anime streamer art, vtube studio ready, personalized rig, 2d stream character, custom chibi art, twitch character
+custom vtuber model, live2d anime avatar, fully rigged vtuber, vtube studio rig, live2d commission, stream persona art, face tracking model, anime streamer art, vtube studio ready, personalized rig, 2d stream character, custom twitch avatar, twitch character
 ```
 
-**Custom Twitch Emotes, Animated Chibi Sticker, Cute Emoji Pack for Streamers**
+**Custom Twitch Emotes, Animated Emoji Sticker, Reaction Emote Pack for Streamers**
 
 ```
-custom twitch emotes, animated chibi emote, cute emoji pack, streamer emotes, twitch sub badge, kick stream emote, chibi sticker art, kawaii emoji set, custom sub badges, animated sticker, cute streamer gift, chat reaction pack, stream loyalty art
+custom twitch emotes, animated emoji set, reaction emote pack, streamer emotes, twitch sub badge, kick stream emote, discord sticker art, chat reaction icons, custom sub badges, animated sticker, streamer gift idea, vtuber emoji pack, stream loyalty art
 ```
 
 **Custom DnD Miniature, Fantasy Character Sculpt, STL File for 3D Printing**

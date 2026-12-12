@@ -37,7 +37,7 @@ Kalau bank keyword dari skill formula-judul-etsy sudah ada, pakai itu. Kalau bel
 |---|---|
 | Nama produk dan sinonim | VTuber model, Live2D avatar, stream avatar, streaming persona, 2D model |
 | Fitur | rigged, eye tracking, mouth sync, expression toggles, half body |
-| Gaya | anime, chibi, cute, kawaii |
+| Gaya | anime (hanya kalau semua hasil karya memang bergaya anime) |
 | Target "for" | for VTube Studio, for Twitch and YouTube, for VTuber debut, for streamers |
 
 Semua keyword harus relevan dengan produk. Jangan memasukkan kata dari niche lain hanya untuk memancing pencarian.
@@ -80,6 +80,7 @@ Urutan ketiga bagian ini boleh diubah supaya kalimatnya enak dibaca. Yang pentin
 
 - [ ] Maksimal 230 karakter, spasi dan tanda baca dihitung.
 - [ ] **Isi harus sesuai foto.** Jangan menulis *fully rigged* di foto sketsa, atau *pink hair* kalau tidak tahu warnanya.
+- [ ] **Jangan pakai kata gaya yang tidak pasti ada di setiap hasil**, seperti *chibi*, *cute*, atau *kawaii*, sebagai keyword. Untuk produk custom, hasilnya mengikuti permintaan pembeli dan tidak selalu bergaya chibi atau imut. Tulis gaya hanya kalau semua hasil karya memang bergaya itu, misalnya *anime* untuk toko yang selalu menggambar anime.
 - [ ] **Jangan buka dengan** *image of*, *photo of*, *picture of*, atau *this listing*. Screen reader sudah mengumumkan bahwa itu gambar.
 - [ ] **Jangan salin judul listing utuh**, dan jangan berisi deretan keyword tanpa kalimat.
 - [ ] **Keyword tidak boleh muncul 2× dalam satu alt text.** Kata sambung seperti *and*, *with*, *for*, *of*, *the* boleh berulang.
@@ -156,9 +157,9 @@ Tulis setiap alt text dalam satu baris tanpa tanda kutip, supaya pengguna bisa l
 | 1 | Foto utama | Custom VTuber model of an anime girl with pink twin tails and cat ears, Live2D avatar fully rigged for VTube Studio streaming | 125 |
 | 2 | Demo tracking | Live2D anime avatar showing eye blinking, mouth sync and head tilt tracking in VTube Studio, ready for Twitch and YouTube streams | 129 |
 | 3 | Ekspresi | Six expression toggles on a personalized VTuber model, including blush, tears and angry face, for streamers who want a reactive avatar | 134 |
-| 4 | Close-up | Close up of hand drawn anime eyes and hair details on a 2D stream avatar, showing soft shading for VTuber debut | 111 |
+| 4 | Close-up | Close up of detailed anime eyes and hair on a 2D stream avatar, showing soft shading for VTuber debut | 101 |
 | 5 | Mockup | Rigged Live2D character placed on a Twitch stream layout with chat and webcam frame, preview for new streamers | 110 |
-| 6 | Contoh kedua | Second commission example, a cute chibi VTuber boy with headphones and hoodie, half body Live2D model for YouTube gaming | 120 |
+| 6 | Contoh kedua | Second commission example, a VTuber boy with headphones and hoodie, half body Live2D model for YouTube gaming | 109 |
 | 7 | Proses | Sketch to final art process of a custom Live2D character, from rough design to colored model layers ready for rigging | 117 |
 | 8 | Dari referensi | Client character reference sheet turned into an original anime streaming persona for Kick and Discord communities | 113 |
 | 9 | Paket harga | Price chart for custom VTuber commission with three packages, bust up, half body and full length Live2D rigging | 111 |
