@@ -13,7 +13,7 @@ Ajak bicara pengguna dalam bahasanya (biasanya Indonesia). Judul selalu ditulis 
 
 ## Langkah 1: Pahami produk
 
-Yang wajib diketahui hanya **produknya**. Contoh: Custom VTuber Model, Custom PFP, Emotes, Custom DnD Character, Kawaii Sticker, Clipart Bundle, Printable Wall Art.
+Yang wajib diketahui hanya **produknya**. Contoh: Custom VTuber Model, Custom PFP, Emotes, Custom DnD Character, Sticker Sheet, Clipart Bundle, Printable Wall Art.
 
 Selain itu, pakai yang sudah disebut pengguna dan isi sendiri yang belum:
 
@@ -51,11 +51,11 @@ Contoh untuk Custom VTuber Model:
 
 | Kelompok | Variasi |
 |---|---|
-| Kata personalisasi | Custom, Personalized, Customizable, Digital, Hand Drawn |
+| Kata personalisasi | Custom, Personalized, Customizable, Digital, Original |
 | Nama produk | VTuber, Live2D, VTuber Avatar, Live2D Avatar, Stream Avatar, VTuber Model |
 | Fitur | Rigged, Fully Rigged, With Rigging |
 | Target "for" | for VTube Studio, for Twitch and YouTube, for VTuber Debut, for Streamer, for Gift |
-| Gaya atau kesan | Anime, Chibi, Cute, Kawaii |
+| Gaya atau kesan | Anime (hanya kalau semua hasil karya memang bergaya anime) |
 
 Tampilkan bank keyword dan judul jadi **dalam satu jawaban**. Pengguna bisa mencoret atau menambah kata setelahnya.
 
@@ -66,8 +66,9 @@ Tampilkan bank keyword dan judul jadi **dalam satu jawaban**. Pengguna bisa menc
 ```
 
 - **Blok 1 (pembuka):** kata personalisasi + gaya + nama produk. Contoh: *Custom Anime PFP*. Ini bagian terpenting, karena Etsy menyarankan ciri utama ditaruh di depan dan di HP hanya sekitar 40 karakter awal yang terlihat. Dalam satu niche, Blok 1 setiap listing tidak boleh memakai kata yang persis sama (lihat aturan rotasi di Langkah 4). Pakai variasi teks yang berbeda di tiap listing, misalnya Emotes, Emote, Emoji, Stickers.
-  - **Blok 1 wajib menyebut produknya sendiri**, termasuk penanda jenis produknya. Kata gaya, platform, atau kata benda umum saja tidak cukup kalau bisa terbaca sebagai produk lain. Contoh: *Kawaii Anime VTuber* untuk produk VRoid terbaca sebagai VTuber umum (bisa Live2D). *Personalized Game Character* atau *Digital Brand Mascot* untuk produk 3D bisa terbaca sebagai ilustrasi 2D.
-  - Kalau penanda utama (misalnya *3D*) sudah dipakai di Blok 1 satu listing, pakai penanda lain yang juga dicari pembeli di listing lainnya. Untuk 3D: *Low Poly*, *Blender*, *CGI*, *VRM*, *Rigged*. Contoh: *Personalized Low Poly Character*, *Digital CGI Mascot*, *Kawaii 3D Rigged Mascot*. Kalau perlu, pindahkan penanda dari Blok 1 satu listing ke Blok 2 atau Blok 3-nya, supaya bisa dipakai di Blok 1 listing yang kekurangan.
+  - **Kata personalisasi cukup satu kata**, misalnya *Custom*, *Personalized*, *Customizable*, *Digital*, atau *Original*. Hindari frasa dua kata seperti *Hand Drawn*, karena memakan jatah ±3 kata Blok 1 sehingga nama produk dan gaya terdorong ke belakang.
+  - **Blok 1 wajib menyebut produknya sendiri**, termasuk penanda jenis produknya. Kata gaya, platform, atau kata benda umum saja tidak cukup kalau bisa terbaca sebagai produk lain. Contoh: *Custom Anime VTuber* untuk produk VRoid terbaca sebagai VTuber umum (bisa Live2D). *Personalized Game Character* atau *Digital Brand Mascot* untuk produk 3D bisa terbaca sebagai ilustrasi 2D.
+  - Kalau penanda utama (misalnya *3D*) sudah dipakai di Blok 1 satu listing, pakai penanda lain yang juga dicari pembeli di listing lainnya. Untuk 3D: *Low Poly*, *Blender*, *CGI*, *VRM*, *Rigged*. Contoh: *Personalized Low Poly Character*, *Digital CGI Mascot*, *Customizable 3D Rigged Mascot*. Kalau perlu, pindahkan penanda dari Blok 1 satu listing ke Blok 2 atau Blok 3-nya, supaya bisa dipakai di Blok 1 listing yang kekurangan.
 - **Blok 2:** sinonim produk, format, atau fitur. Contoh: *OC Commission*, *Animated Twitch Asset*, *Rigged Live2D Anime Model*.
 - **Blok 3:** detail lalu **for** siapa atau untuk apa. Blok ini **wajib** diakhiri target "for", supaya listing **mengerucut** ke satu target pembeli atau kegunaan yang spesifik. Contoh: *for Twitch Channel*, *for VTuber Debut*, *for Gift*, *for Streamer*.
 
@@ -92,7 +93,8 @@ Singkatan berhuruf kapital seperti DnD, TTRPG, RPG, OC, PFP, dan PNG boleh dipak
 
 - [ ] **Tidak ada kata yang persis sama muncul 2×.** Kalau ada, ganti salah satunya dengan kata lain. Contoh: *Avatar … Avatar* menjadi *Avatar … Model*.
 - [ ] **Kata yang mirip atau seakar boleh dipakai.** Etsy membaca teks, bukan makna. Selama hurufnya berbeda, kata itu dihitung sebagai kata lain, misalnya *Emote* dan *Emotes*, *Stream* dan *Streamer*, atau *Custom* dan *Customizable*.
-- [ ] **Sinonim dianjurkan.** Contoh: PFP dan Profile Picture, Cute dan Kawaii.
+- [ ] **Jangan pakai kata gaya yang tidak pasti ada di setiap hasil**, seperti *Chibi*, *Cute*, atau *Kawaii*. Untuk produk custom, hasilnya mengikuti permintaan pembeli dan tidak selalu bergaya chibi atau imut, jadi kata itu bisa menyesatkan pembeli. Tulis gaya hanya kalau semua hasil karya memang bergaya itu, misalnya *Anime* untuk toko yang selalu menggambar anime.
+- [ ] **Sinonim dianjurkan.** Contoh: PFP dan Profile Picture, Emote dan Emoji.
 - [ ] Ejaan benar dan nama platform ditulis dengan huruf yang tepat: VTuber, Live2D, VTube Studio, YouTube, Twitch, Discord, veadotube.
 - [ ] **Nama merek, franchise, atau gaya yang tidak terlalu besar boleh dipakai**, misalnya *DnD*, *JoJo Style*, *Genshin*, *Hololive Style*, atau *Ghibli Style*. Jangan menghapus atau mengganti kata ini tanpa bertanya, dan tidak perlu memberi peringatan risiko. Nama merek dihitung seperti kata lain dalam aturan kata dobel dan rotasi Blok 1.
   - Tulis dengan ejaan yang umum dicari pembeli, misalnya *DnD* dan *JoJo*.
@@ -120,7 +122,7 @@ Singkatan berhuruf kapital seperti DnD, TTRPG, RPG, OC, PFP, dan PNG boleh dipak
 - [ ] Emoji.
 - [ ] Judul yang seluruhnya ditulis dengan huruf kapital.
 
-Kata seperti *Cute*, *Kawaii*, dan *for Gift* **boleh** ada di judul.
+Kata *for Gift* **boleh** ada di judul.
 
 ### Aturan antar listing (rotasi)
 
@@ -195,31 +197,31 @@ Kalau pengguna memperbaiki judul listing yang sudah laris, sarankan perubahan se
 1. Custom VTuber Model, Live2D Anime Avatar, Fully Rigged for VTube Studio (71)
 2. Personalized Live2D Avatar, VTuber Model With Rigging for Twitch and YouTube (76)
 3. Customizable Streaming Character, Rigged Live2D Anime Model for VTuber Debut (76)
-4. Hand Drawn Stream Persona | Anime VTuber Rig | Live2D Model for Streamer (72)
+4. Original Stream Persona | Anime VTuber Rig | Live2D Model for Streamer (70)
 
 **Emotes**
-1. Custom Twitch Emotes, Animated Chibi Sticker, Cute Emoji Pack for Streamers (75)
-2. Personalized Chibi Emote, Animated Twitch Asset, Kawaii Sticker Set for VTuber Debut (84)
-3. Digital Kawaii Stickers, Animated Discord Emotes, Cute Emoji Pack for Gift (74)
-4. Hand Drawn Discord Emoji, Kawaii Reaction Sticker, Cute Emotes for YouTube Channel (82)
+1. Custom Twitch Emotes, Animated Emoji Sticker, Reaction Emote Pack for Streamers (79)
+2. Personalized Animated Emote, Twitch Chat Asset, Sticker Set for VTuber Debut (76)
+3. Digital Discord Stickers, Animated Twitch Emotes, Emoji Pack for Gift (69)
+4. Original YouTube Emoji, Reaction Sticker Pack, Animated Emotes for Discord Server (81)
 
 **Custom DnD Character**
 1. Custom DnD Character, Fantasy Portrait Commission, TTRPG OC Art for Tabletop Campaign (85)
 2. Personalized RPG Portrait, DnD Adventurer Illustration, OC Commission for Game Master (85)
 3. Digital TTRPG Illustration, Custom DnD Portrait, Anime Adventurer Art for Gift (78)
-4. Hand Drawn OC Commission, DnD Fantasy Character, Chibi Adventurer Art for Discord Server (88)
+4. Original OC Commission, DnD Fantasy Character, RPG Party Portrait for Discord Server (84)
 
 **Custom PFP** (produk universal, target disebar ke pasar berbeda)
 1. Custom Anime PFP, Character Portrait Commission, Digital Avatar for Instagram and TikTok (88)
 2. Personalized Matching Icons, Couple Anime Portrait, Cartoon PFP for Anniversary Gift (84)
-3. Hand Drawn Profile Picture, DnD Adventurer Portrait, Fantasy OC Icon for Tabletop RPG (85)
-4. Digital Gamer Avatar, Anime Profile Icon, Chibi OC Drawing for Discord Server (77)
+3. Original Profile Picture, DnD Adventurer Portrait, Fantasy OC Icon for Tabletop RPG (83)
+4. Digital Gamer Avatar, Anime Profile Icon, OC Drawing for Discord Server (71)
 
 **Custom VRoid Model** (produk khusus streaming)
 1. Custom VRoid Model, 3D Stream Avatar, Anime Character Commission for VTuber Debut (81)
 2. Personalized Anime Avatar, VRoid Studio Commission, 3D VTuber Model for VSeeFace and Warudo (91)
 3. Original VRM Character, Custom VRoid Avatar, Rigged 3D Model for VRChat (71)
-4. Kawaii 3D Rigged Mascot, VRoid Character Design, Full Body VRM Avatar for Twitch and YouTube (92)
+4. Customizable 3D Rigged Mascot, VRoid Character Design, Full Body VRM Avatar for Twitch and YouTube (92)
 
 **Custom 3D Modeling** (produk universal)
 1. Custom 3D Model, Blender Character Commission, Rigged Avatar for VRChat (71)
@@ -233,18 +235,18 @@ Kalau pengguna memperbaiki judul listing yang sudah laris, sarankan perubahan se
 3. Original Anime Figure, Custom 3D Sculpt STL, Resin Print Model for Collector (76)
 4. Digital Portrait Bust, 3D Character Sculpting From Photo, STL File for Gift (75)
 
-**Kawaii Clipart (produk digital non-custom)**
-1. Kawaii Animal Clipart, Digital Sticker PNG, Cute Kids Illustration for Scrapbooking (83)
-2. Cute Critter Stickers, Printable Clipart Bundle, Kawaii PNG Set for Journaling (78)
-3. Hand Drawn Clip Art, Kawaii Animal Sticker Sheet, Commercial Use PNG for Cricut (79)
-4. Printable Woodland Illustration, Cute Clipart Pack, Nursery Wall Art for Kids Room (82)
+**Animal Clipart (produk digital non-custom)**
+1. Baby Animal Clipart, Digital Sticker PNG, Kids Illustration Set for Scrapbooking (80)
+2. Forest Critter Stickers, Printable Clipart Bundle, Animal PNG Pack for Journaling (81)
+3. Original Clip Art, Woodland Sticker Sheet, Commercial Use PNG for Cricut (72)
+4. Printable Woodland Illustration, Animal Clipart Pack, Nursery Wall Art for Kids Room (84)
 
 Di setiap niche, tidak ada kata yang persis sama di Blok 1 antar listing. Kata seperti *Emotes* atau *DnD* tetap muncul di banyak judul, tapi di Blok 2 atau Blok 3, atau dalam bentuk teks yang berbeda (*Emote*, *Emoji*).
 
 **Contoh salah:**
-- *Custom Twitch Emotes, …* dan *Personalized Chibi Emotes, …* dalam satu niche: kata "Emotes" persis sama di Blok 1 kedua listing.
-- *Custom Twitch Emote, Custom Chibi Emote for Gift*: kata "Custom" dan "Emote" muncul 2× dalam satu judul.
-- *Kawaii Anime VTuber, …* untuk produk VRoid, atau *Digital Brand Mascot, …* untuk produk 3D: Blok 1 tidak memuat penanda jenis produk.
-- *Kawaii 3D Rigged Figure, …* untuk model 3D digital: *Figure* terkesan barang fisik dan judulnya tidak memuat penjelas file seperti *STL*.
+- *Custom Twitch Emotes, …* dan *Personalized Animated Emotes, …* dalam satu niche: kata "Emotes" persis sama di Blok 1 kedua listing.
+- *Custom Twitch Emote, Custom Animated Emote for Gift*: kata "Custom" dan "Emote" muncul 2× dalam satu judul.
+- *Custom Anime VTuber, …* untuk produk VRoid, atau *Digital Brand Mascot, …* untuk produk 3D: Blok 1 tidak memuat penanda jenis produk.
+- *Original 3D Rigged Figure, …* untuk model 3D digital: *Figure* terkesan barang fisik dan judulnya tidak memuat penjelas file seperti *STL*.
 - *Custom VRoid Avatar* dan *Custom VRoid Model* sebagai Blok 2 dua listing: hanya beda satu kata.
 - *Custom One Piece PFP – Best Seller, Commission Open*: memakai lisensi yang sangat terkenal, tanda pisah sebagai pemisah, kata promosi, dan status toko.
