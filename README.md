@@ -104,6 +104,7 @@ Kalau Anda memperbaiki judul listing yang sudah laris, ubah sesedikit mungkin, l
 
 ## Catatan versi
 
+- **2.4.1**: formula judul, tag, dan alt text tidak lagi memakai kata gaya yang tidak pasti ada di setiap hasil (*Chibi*, *Cute*, *Kawaii*). Kata personalisasi di Blok 1 cukup satu kata, jadi *Hand Drawn* diganti *Original*. Contoh judul, tag, dan alt text diperbarui.
 - **2.4.0**: skill baru formula-cs-etsy untuk membalas chat client: 2 strategi dengan bubble chat dan cabang jika-maka, peta upselling per momen, follow up maksimal 2×, dan cek aturan Messages Etsy.
 - **2.3.0**: skill baru formula-tag-etsy untuk menyusun 13 tag listing, lengkap dengan script cek.
 - **2.1.0**: produk dibagi menjadi khusus streaming (emotes, VTuber, PNGtuber, VRoid) dan universal (PFP, 3D modeling, 3D sculpting, clipart). Produk universal menyebar target "for" ke pasar yang berbeda. Blok 1 wajib memuat penanda jenis produk. Kata fisik hanya boleh untuk produk file dengan penjelas. Blok 2 antar listing tidak boleh hanya beda satu kata, dan script cek ikut memeriksanya. Contoh baru untuk PFP, VRoid, 3D modeling, dan 3D sculpting.
