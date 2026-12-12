@@ -1,6 +1,6 @@
 ---
 name: formula-evaluasi-akun-etsy
-description: "Gunakan saat seller Etsy ingin membuat atau memperbarui halaman Evaluasi akun Etsy pribadinya: review akun dari screenshot Shop Manager, tab SEO (judul, tag, alt text), tab CSing, dan metode evaluasi. Pemicu: \"evaluasi akun etsy\", \"review akun etsy\", \"buat halaman evaluasi\", \"update halaman evaluasi\"."
+description: "Gunakan saat seller Etsy ingin membuat atau memperbarui halaman Evaluasi akun Etsy pribadinya: review akun dari screenshot Shop Manager, laporan evaluasi, tab SEO (judul, tag, alt text), tab CSing, dan metode evaluasi. Pemicu: \"evaluasi akun etsy\", \"review akun etsy\", \"buat halaman evaluasi\", \"update halaman evaluasi\"."
 ---
 
 # Formula Evaluasi Akun Etsy
@@ -8,6 +8,7 @@ description: "Gunakan saat seller Etsy ingin membuat atau memperbarui halaman Ev
 Skill ini membuat halaman **Evaluasi akun Etsy** di akun Claude milik pengguna sendiri. Halamannya privat dan berisi:
 
 - **Review akun:** pengguna mengunggah screenshot Shop Manager, Claude membaca angkanya, lalu pengguna mengisi Payment account secara manual.
+- **Laporan:** aturan evaluasi diterapkan ke data itu. Hasilnya status per area, 3 temuan terpenting, kandidat perbaikan SEO, dan kalender aksi.
 - **SEO:** membuat judul, tag, dan alt text dari keterangan produk, memakai skill formula-judul-etsy, formula-tag-etsy, dan formula-alt-text-etsy versi terbaru di plugin ini.
 - **CSing:** membalas chat client memakai skill formula-cs-etsy.
 - **Metode:** penjelasan cara berpikir evaluasi dan metode SEO.

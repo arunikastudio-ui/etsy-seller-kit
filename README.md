@@ -10,7 +10,7 @@ Kumpulan skill Claude untuk seller Etsy produk digital ilustrasi: PFP, model VTu
 | formula-alt-text-etsy | Menulis 10 alt text berbeda untuk foto listing, memperkuat keyword judul |
 | formula-tag-etsy | Menyusun 13 tag listing yang memperkuat judul, dengan rotasi antar listing |
 | formula-cs-etsy | Membalas chat client dengan 2 strategi, bubble chat pendek, cabang jika-maka, follow up, upselling per momen, dan cek aturan Etsy |
-| formula-evaluasi-akun-etsy | Membuat halaman Evaluasi akun Etsy pribadi: review akun dari screenshot Shop Manager, tab SEO, tab CSing, dan metode evaluasi |
+| formula-evaluasi-akun-etsy | Membuat halaman Evaluasi akun Etsy pribadi: review akun dari screenshot Shop Manager, laporan evaluasi, tab SEO, tab CSing, dan metode evaluasi |
 
 ## Cara pasang
 
@@ -35,7 +35,7 @@ Ketik perintah ini di chat, lalu sebutkan produknya:
 /etsy-seller-kit:formula-evaluasi-akun-etsy buatkan halaman evaluasi akun etsy
 ```
 
-Halaman evaluasi dibuat di akun Claude Anda sendiri dan bersifat privat. Isinya tab Review akun (unggah screenshot Shop Manager), SEO, CSing, dan Metode. Kalau plugin diperbarui, minta "update halaman evaluasi akun etsy" supaya halaman memakai skill terbaru.
+Halaman evaluasi dibuat di akun Claude Anda sendiri dan bersifat privat. Isinya tab Review akun (unggah screenshot Shop Manager), Laporan, SEO, CSing, dan Metode. Kalau plugin diperbarui, minta "update halaman evaluasi akun etsy" supaya halaman memakai skill terbaru.
 
 Anda juga bisa menulis biasa, misalnya "bikin judul etsy untuk sticker hewan". Claude akan langsung membuat:
 
