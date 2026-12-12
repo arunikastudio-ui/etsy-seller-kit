@@ -153,8 +153,8 @@ label.f input,label.f select{height:44px;padding:0 12px;border:1px solid var(--l
 
 <section id="p-seo" class="tool" hidden aria-labelledby="h-seo">
 <div class="card">
-<div><h2 id="h-seo" style="font-size:26px">SEO listing</h2><p class="where">Tulis produknya. Claude menyusun judul, tag, dan alt text dengan formula dari Etsy Seller Kit, sama seperti di chat.</p></div>
-<label class="f">Tentang produk<textarea data-in="seo_prod" placeholder="Contoh: custom PFP anime chibi, digital download, untuk hadiah pasangan dan avatar Twitch"></textarea></label>
+<div><h2 id="h-seo" style="font-size:26px">SEO listing</h2><p class="where">Tulis produknya, atau tempel judul acuan atau judul best seller. Claude menyusun judul, tag, dan alt text dengan formula dari Etsy Seller Kit, sama seperti di chat.</p></div>
+<label class="f">Tentang Produk / input judul acuan / judul best seller<textarea data-in="seo_prod" placeholder="Contoh: custom PFP anime, digital download, untuk hadiah pasangan. Atau tempel judul acuan atau judul best seller, satu per baris."></textarea></label>
 <p role="note" style="background:var(--badBg);color:var(--bad);border:1px solid var(--bad);border-radius:14px;padding:12px 16px;font-size:14px"><b>Aturan ubah tag:</b> 1 listing cukup diubah 1x sebulan, dan hanya kalau traffic turun 75% atau lebih.</p>
 <div class="chk" role="group" aria-label="Yang dibuat"><span style="font-weight:600">Buatkan:</span><label><input type="checkbox" data-sk="judul" checked>Judul</label><label><input type="checkbox" data-sk="tag" checked>Tag</label><label><input type="checkbox" data-sk="alt" checked>Alt text</label></div>
 <div class="acts"><button class="btn main" type="button" data-run="seo">Jalankan</button><button class="btn" type="button" data-reset="seo">Mulai ulang</button></div>
@@ -575,9 +575,9 @@ function firstMsg(k){
  if(k==='seo'){
   const on=[...document.querySelectorAll('[data-sk]:checked')].map(x=>x.dataset.sk);
   if(!on.length)throw new Error('Pilih minimal satu: Judul, Tag, atau Alt text.');
-  if(!v('seo_prod'))throw new Error('Isi dulu Tentang produk.');
+  if(!v('seo_prod'))throw new Error('Isi dulu tentang produk, judul acuan, atau judul best seller.');
   const names={judul:'judul',tag:'13 tag',alt:'10 alt text'};
-  return `${PRE}\n\n${on.map(s=>`===== SKILL: ${s.toUpperCase()} =====\n${SK[s]}`).join('\n\n')}\n\n===== PERMINTAAN PENGGUNA =====\nBuatkan SEO listing Etsy untuk produk ini: ${on.map(s=>names[s]).join(', ')}. Kerjakan berurutan (judul dulu, lalu tag dan alt text mengikuti judul), dengan bagian terpisah untuk tiap hasil.\n\nTentang produk:\n${v('seo_prod')}`;
+  return `${PRE}\n\n${on.map(s=>`===== SKILL: ${s.toUpperCase()} =====\n${SK[s]}`).join('\n\n')}\n\n===== PERMINTAAN PENGGUNA =====\nBuatkan SEO listing Etsy untuk produk ini: ${on.map(s=>names[s]).join(', ')}. Kerjakan berurutan (judul dulu, lalu tag dan alt text mengikuti judul), dengan bagian terpisah untuk tiap hasil.\n\nTentang produk, judul acuan, atau judul best seller (kalau berisi judul, bedah keyword unik dari judul itu sesuai skill judul dan masukkan ke bank keyword, jangan menyalin judulnya):\n${v('seo_prod')}`;
  }
  if(!v('cs_chat'))throw new Error('Tempel dulu chat dari client.');
  return `${PRE}\n\n===== SKILL: CS ETSY =====\n${SK.cs}\n\n===== PERMINTAAN PENGGUNA =====\nBantu balas chat client Etsy ini.\n\nChat client:\n${v('cs_chat')}\n\nInfo tambahan dari penjual:\n${v('cs_info')||'(tidak ada)'}`;
