@@ -244,6 +244,7 @@ function slotHTML(s){
   if(busy[s.id]) body=`<div class="res wait"><b>Claude sedang membaca screenshot…</b>${th?`<div class="thumbs">${th}</div>`:''}</div>`;
   else if(errs[s.id]) body=`<div class="res err"><b>Belum terbaca</b><span>${esc(errs[s.id])}</span></div>`;
   if(d&&!busy[s.id]) body+=resultHTML(s,d,th);
+  if(s.id==='s09') body+=`<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Budget harian iklan ($ per hari)<input data-man="ads_budget" type="number" inputmode="decimal" min="0" step="any" value="${esc(S.manual.ads_budget??'')}" placeholder="Contoh: 2" style="height:40px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)"><span class="where" style="font-weight:400">Isi kalau memakai budget harian biasa, tanpa strategi per listing.</span></label>`;
   if(!busy[s.id]) body+=`<label class="drop" data-drop="${s.id}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/></svg>${d?(s.multi?'Tambah atau ganti screenshot':'Ganti screenshot'):'Unggah screenshot'}<input type="file" accept="image/png,image/jpeg,image/webp" ${s.multi?'multiple':''} data-file="${s.id}" style="position:absolute;width:1px;height:1px;opacity:0"></label>`;
  }
  return `<article class="card slot" id="${s.id}"><div class="top"><span class="no">${s.no}</span><span class="pill" style="background:${bg};color:${fg}">${tag}</span></div>
@@ -389,7 +390,9 @@ function evaluate(){
  const g=guarPct();
  {const n=[];let st='kosong',val='–';
   if(g!==null){st=g<30?'bahaya':g<50?'waspada':'baik';val=`${fmt(g)}% · ${g<30?'Tidak aman':g<50?'Cukup aman':'Aman'}`;
-   n.push(`Current + pending + reserve dibanding total order berjalan Rp${fmt(openIdr())} (kurs Rp${fmt(kursV())}). Di bawah 30% tidak aman, 30 sampai 50% cukup aman, 50% ke atas aman.`);
+   const kas=['p_current','p_pending','p_reserve'].reduce((a,k)=>a+(Number(M[k])||0),0);
+   n.push(`Kas Rp${fmt(kas)} (current Rp${fmt(Number(M.p_current)||0)}, pending Rp${fmt(Number(M.p_pending)||0)}, reserve Rp${fmt(Number(M.p_reserve)||0)}) dibagi total order berjalan $${dec(Number(M.p_open)||0,2)} × kurs Rp${fmt(kursV())} = Rp${fmt(openIdr())}.`);
+   n.push('Di bawah 30% tidak aman, 30 sampai 50% cukup aman, 50% ke atas aman.');
    if(g<50)n.push('Tahan penarikan dana sampai order berjalan selesai, supaya Etsy punya jaminan.');
    const np=num(M.p_net),sales=revenue!==null?revenue*kursV():null;if(np!==null&&sales&&np/sales>.3&&g<30)n.push('Net profit tinggi tapi kas rendah: dana sudah ditarik, jadi jaminan untuk order berjalan lemah.')}
   else n.push('Isi current, pending, reserve, dan total order berjalan di kotak Payment account.');
@@ -435,14 +438,39 @@ function evaluate(){
  // 10 iklan
  {const n=[],rows=[];let st='kosong',val='–';
   if(s09){const v=num(s09.views),c=num(s09.clicks);const cr=v&&c!==null?c/v*100:null;
+   const L=Array.isArray(s09.listings)?s09.listings:[];
+   const strat=L.some(l=>/lower|efficient|greater/i.test(String(l.strategy||'')));
+   const lowCash=g!==null&&g<30;
    val=`Click rate ${cr!==null?dec(cr,2)+'%':'–'}, ROAS ${s09.roas!=null?dec(num(s09.roas),2):'–'}`;
    st=cr===null?'info':cr>=1.3?'baik':cr>=1?'waspada':'bahaya';
+   n.push(strat?'Mode iklan: strategi per listing (Lower click cost, Efficient spending, Greater visibility).':'Mode iklan: budget harian biasa (tidak ada strategi per listing di screenshot).');
    n.push('Click rate iklan: di bawah 1% tidak bagus, 1 sampai 1,3% cukup baik, 1,3 sampai 2% bagus, di atas 2% sangat bagus.');
-   const sd=toDate(s09.start_date);if(sd){const d=Math.round((T0-sd)/DAY)+1;n.push(d>=8?`Iklan sudah berjalan ${d} hari, saatnya evaluasi per listing.`:`Iklan baru berjalan ${d} hari. Evaluasi di hari ke-8 (${tgl(new Date(sd.getTime()+7*DAY))}).`)}
-   if(g!==null&&g<30)n.push('Prosentase kas di bawah 30%: strategi iklan tidak disarankan dulu. Rapikan kas dan order berjalan.');
-   else for(const l of (s09.listings||[])){const r=num(l.click_rate_pct),o=num(l.orders)||0;let act='';
-    if(r!==null&&r<1&&!o)act='Rem (matikan iklan listing ini)';else if((r!==null&&r>=1.3)||o)act='Naikkan satu tingkat (Lower ke Efficient, Efficient ke Greater)';else if(r!==null)act='Turunkan satu tingkat';
-    rows.push({title:l.title,strategy:l.strategy,r,o,act})}
+   const sd=toDate(s09.start_date);if(sd){const d=Math.round((T0-sd)/DAY)+1;n.push(d>=8?`Iklan sudah lewat 8 hari (sejak ${tgl(sd)}), jadi sudah bisa dievaluasi per listing.`:`Iklan baru berjalan ${d} hari. Evaluasi di hari ke-8 (${tgl(new Date(sd.getTime()+7*DAY))}).`)}
+   if(lowCash)n.push('Prosentase kas di bawah 30%: jangan menaikkan iklan dulu. Rapikan kas dan order berjalan.');
+   // budget harian
+   const budget=num(M.ads_budget),spend=num(s09.spend);
+   const adDays=(Array.isArray(s09.daily)&&s09.daily.length)?s09.daily.length:days;
+   const spends=L.map(l=>num(l.spend)||0),tot=spends.reduce((a,b)=>a+b,0);
+   let topIdx=-1,topShare=0;if(tot>0&&L.length>=2){spends.forEach((s,i)=>{if(s/tot>topShare){topShare=s/tot;topIdx=i}})}
+   let habis=false;
+   if(!strat){
+    if(budget===null)n.push('Isi budget harian iklan ($ per hari) di kotak Etsy Ads supaya pemakaian budget bisa dicek.');
+    else if(spend!==null&&adDays){const per=spend/adDays;habis=per>=budget*0.9;
+     n.push(`Budget $${dec(budget,2)} per hari untuk ${L.length||'–'} iklan. Rata-rata terpakai $${dec(per,2)} per hari selama ${adDays} hari${habis?', artinya budget habis setiap hari':''}.`)}
+    if(habis&&topIdx>=0&&topShare>=0.7){st=st==='baik'?'waspada':st;
+     n.push(`Budget habis dan ${dec(topShare*100,0)}% dipakai satu iklan (${esc(String(L[topIdx].title||'').slice(0,40))}), sementara iklan lain hampir tidak kebagian. Artinya budget kurang. Solusinya: naikkan budget harian, atau cek target keyword iklan itu dan matikan keyword yang tidak relevan.`)}
+    else if(habis)n.push('Budget habis setiap hari tapi terbagi cukup rata. Kalau click rate bagus, budget boleh dinaikkan.')}
+   for(const [i,l] of L.entries()){const r=num(l.click_rate_pct),o=num(l.orders)||0,sp=spends[i];let act='',why='';
+    const share=tot>0?sp/tot:0;
+    if(r!==null&&r<1&&!o){act='Rem (matikan iklan listing ini)';why=`Click rate ${dec(r,2)}% di bawah 1% dan belum ada order, jadi budget terbuang di listing ini.`}
+    else if(strat){
+     if((r!==null&&r>=1.3)||o){act=lowCash?'Tahan di strategi sekarang':'Naikkan satu tingkat (Lower ke Efficient, Efficient ke Greater)';why=(o?`Sudah ada ${o} order`:`Click rate ${dec(r,2)}% di atas 1,3%`)+(lowCash?', tapi kas di bawah 30% jadi belum boleh dinaikkan.':', listing terbukti menarik.')}
+     else if(r!==null){act='Turunkan satu tingkat (Greater ke Efficient, Efficient ke Lower)';why=`Click rate ${dec(r,2)}% cukup baik tapi belum ada order, jadi biayanya ditekan dulu.`}}
+    else{
+     if((r!==null&&r>=1.3)||o){act='Pertahankan, prioritaskan budget';why=(o?`Sudah ada ${o} order`:`Click rate ${dec(r,2)}% di atas 1,3%`)+'. Kalau budget nanti $25 per hari ke atas, listing ini bisa dicoba dengan strategi.'}
+     else if(r!==null){act='Pertahankan, pantau';why=`Click rate ${dec(r,2)}% cukup baik tapi belum ada order. Cek harga dan foto utama.`}}
+    if(!strat&&habis&&i===topIdx&&topShare>=0.7)why+=` Iklan ini memakai ${dec(share*100,0)}% budget.`;
+    rows.push({title:l.title,strategy:strat?l.strategy:'Budget harian',r,o,sp,act:act||'Data click rate belum terbaca',why})}
    n.push('Catatan Etsy: pilihan strategi per listing hanya untuk budget harian $25 ke atas, dan Etsy menyarankan tidak membuat perubahan besar di 30 hari pertama.')}
   A.iklan={t:'Iklan',st,val,n,rows}}
  // ringkasan
@@ -463,7 +491,7 @@ function renderReport(){
  const R=evaluate();const A=R.A;
  const head={baik:'Akun sehat',waspada:'Perlu perhatian',bahaya:'Ada masalah serius',kosong:'Data belum cukup'}[R.overall];
  const order=R.prio.filter(k=>A[k]);
- const card=k=>{const a=A[k];return `<article class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><h3 style="font-size:16px">${a.t}</h3>${pill(a.st)}</div><b style="font-size:18px">${a.val}</b><ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mute)">${a.n.map(x=>`<li>${x}</li>`).join('')}</ul>${a.exp?'<p style="font-size:11px;color:var(--accInk)">Berdasarkan pengalaman lapangan, bukan aturan resmi Etsy.</p>':''}${k==='order'&&a.rows.length?`<details><summary>Lihat ${a.rows.length} order</summary><div class="scroll"><table class="mini"><thead><tr><th scope="col">Order</th><th scope="col">Produk</th><th scope="col">Status</th><th scope="col">Keterangan</th></tr></thead><tbody>${a.rows.map(r=>`<tr><td>${esc(r.no)}</td><td>${esc(String(r.prod||'').slice(0,40))}</td><td><b>${esc(r.s)}</b></td><td>${esc(r.why)}</td></tr>`).join('')}</tbody></table></div></details>`:''}${k==='iklan'&&a.rows.length?`<details open><summary>Saran per listing iklan</summary><div class="scroll"><table class="mini"><thead><tr><th scope="col">Listing</th><th scope="col">Strategi</th><th scope="col">Click rate</th><th scope="col">Order</th><th scope="col">Saran</th></tr></thead><tbody>${a.rows.map(r=>`<tr><td>${esc(String(r.title||'').slice(0,40))}</td><td>${esc(r.strategy||'–')}</td><td>${r.r!==null?dec(r.r,2)+'%':'–'}</td><td>${r.o}</td><td>${esc(r.act)}</td></tr>`).join('')}</tbody></table></div></details>`:''}</article>`};
+ const card=k=>{const a=A[k];return `<article class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><h3 style="font-size:16px">${a.t}</h3>${pill(a.st)}</div><b style="font-size:18px">${a.val}</b><ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mute)">${a.n.map(x=>`<li>${x}</li>`).join('')}</ul>${a.exp?'<p style="font-size:11px;color:var(--accInk)">Berdasarkan pengalaman lapangan, bukan aturan resmi Etsy.</p>':''}${k==='order'&&a.rows.length?`<details><summary>Lihat ${a.rows.length} order</summary><div class="scroll"><table class="mini"><thead><tr><th scope="col">Order</th><th scope="col">Produk</th><th scope="col">Status</th><th scope="col">Keterangan</th></tr></thead><tbody>${a.rows.map(r=>`<tr><td>${esc(r.no)}</td><td>${esc(String(r.prod||'').slice(0,40))}</td><td><b>${esc(r.s)}</b></td><td>${esc(r.why)}</td></tr>`).join('')}</tbody></table></div></details>`:''}${k==='iklan'&&a.rows.length?`<details open><summary>Saran per listing iklan</summary><div class="scroll"><table class="mini"><thead><tr><th scope="col">Listing</th><th scope="col">Strategi</th><th scope="col">Click rate</th><th scope="col">Order</th><th scope="col">Spend</th><th scope="col">Saran</th></tr></thead><tbody>${a.rows.map(r=>`<tr><td>${esc(String(r.title||'').slice(0,40))}</td><td>${esc(r.strategy||'–')}</td><td>${r.r!==null?dec(r.r,2)+'%':'–'}</td><td>${r.o}</td><td>${r.sp?'$'+dec(r.sp,2):'–'}</td><td><b>${esc(r.act)}</b><br><span style="color:var(--mute)">${r.why}</span></td></tr>`).join('')}</tbody></table></div></details>`:''}</article>`};
  const T0=today();const seo=A.seo;
  const cal=[];
  if(seo.cand.length)cal.push(`<li><b>Hari ini:</b> update judul ${Math.min(10,seo.cand.length)} listing kandidat (maksimal 10 per hari).</li><li><b>${tgl(new Date(T0.getTime()+4*DAY))}:</b> cek listing yang judulnya diubah. Kalau masih tanpa views, ganti judulnya lagi. Kalau sudah ada views, pertahankan.</li>`);
