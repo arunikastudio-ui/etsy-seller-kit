@@ -116,14 +116,12 @@ Balasan **tidak ditulis sebagai satu pesan panjang**. Pecah menjadi beberapa **b
 
 - Setiap bubble berisi **1 sampai 2 kalimat pendek**, satu gagasan per bubble.
 - Setiap bubble ditulis di **blok kode tersendiri**, supaya pengguna bisa menyalinnya satu per satu.
-- Satu putaran balasan biasanya **3 sampai 5 bubble**. Jangan lebih dari 6.
+- Satu putaran balasan **maksimal 3 bubble**, baik di balasan utama maupun di setiap cabang jika-maka. Lebih dari 3 bubble terasa seperti spam dan membuat client malas membaca. Kalau isinya banyak, gabungkan gagasan yang berdekatan atau simpan untuk balasan berikutnya.
 - Urutan bubble:
-  1. sapaan,
-  2. respons terhadap isi pesan client,
-  3. jawaban atau info yang diminta,
-  4. satu hal tentang project untuk membangun kedekatan (kalau cocok),
-  5. pertanyaan atau langkah berikutnya untuk client.
-- Penawaran upsell ditaruh di **bubble terpisah**, dan biasanya baru muncul setelah client menunjukkan minat (lihat cabang di bawah).
+  1. sapaan digabung dengan respons terhadap isi pesan client,
+  2. jawaban atau info yang diminta (boleh ditambah satu hal tentang project untuk membangun kedekatan),
+  3. pertanyaan atau langkah berikutnya untuk client.
+- Penawaran upsell ditaruh di **bubble terpisah** dan tetap dihitung dalam batas 3 bubble. Biasanya baru muncul setelah client menunjukkan minat (lihat cabang di bawah).
 
 ### Selalu buat 2 strategi
 
@@ -160,7 +158,7 @@ Cabang boleh bertingkat satu kali lagi (seperti mau atau menolak di atas), tapi 
 
 - **Bahasa Inggris**, natural seperti orang mengobrol, bukan bahasa korporat.
 - **Sapa dengan nama** client kalau namanya terlihat di chat.
-- **Panjang mengikuti gaya client.** Untuk client dry text, pakai bubble yang lebih sedikit dan langsung ke poin, tapi tetap hangat. Untuk client yang suka bercerita, boleh menambah satu bubble yang menanggapi detail ceritanya.
+- **Panjang mengikuti gaya client.** Untuk client dry text, pakai bubble yang lebih sedikit dan langsung ke poin, tapi tetap hangat. Untuk client yang suka bercerita, tanggapi detail ceritanya di bubble pertama, tetap maksimal 3 bubble.
 - Emoji secukupnya, mengikuti kebiasaan client. Jangan dipakai saat client sedang komplain.
 
 ## Langkah 4: Penanda untuk data yang belum diketahui
@@ -196,13 +194,15 @@ Ingatkan juga pengguna bahwa pesan pertama dari setiap percakapan baru perlu dib
 ## Langkah 6: Sajikan hasil
 
 1. **Analisis singkat** (bahasa pengguna, maksimal 6 baris): gaya client, tahap, kebutuhan client, peluang upselling beserta hitungan penawaran dan penolakan, **momen upsell berikutnya dan produk yang cocok**, serta status follow up.
-2. **Strategi A**: nama, "Cocok untuk:", bubble berurutan (satu blok kode per bubble), lalu cabang jika-maka.
+2. **Strategi A**: nama, "Cocok untuk:", bubble berurutan (satu blok kode per bubble, maksimal 3), lalu cabang jika-maka (masing-masing juga maksimal 3 bubble).
 3. **Strategi B**: dengan susunan yang sama.
 4. **Cara memilih**: satu atau dua kalimat kapan memakai A dan kapan memakai B, lalu **rekomendasi** strategi untuk client ini beserta alasannya.
 5. **Penanda yang perlu diisi**, kalau ada.
 6. **Catatan Etsy**, kalau relevan. Contohnya pengingat Custom Order, peringatan penipuan, atau kapan follow up berikutnya.
 
 Pisahkan Strategi A dan Strategi B dengan garis pemisah (`---`) supaya mudah dibedakan.
+
+Sebelum menyajikan, hitung bubble di setiap balasan utama dan setiap cabang. Kalau ada yang lebih dari 3, gabungkan dulu.
 
 Kalau pengguna meminta, beri versi alternatif. Contohnya bubble yang lebih sedikit, versi tanpa penawaran, atau versi lebih formal.
 
@@ -257,10 +257,7 @@ Good evening, thank you for reaching out!
 Yes, that's totally possible. A little hip sway with some hand moves sounds like such a fun surprise 💃
 ```
 ```
-Could you share a reference of the streamer's character or avatar?
-```
-```
-And will the emote be used on Twitch, Discord, or both?
+Could you share a reference of the streamer's character, and will the emote be used on Twitch, Discord, or both?
 ```
 
 **JIKA client mengirim referensi →**
@@ -291,16 +288,10 @@ Cocok untuk: client yang terlihat siap order dan suka jawaban cepat.
 
 Kirim berurutan:
 ```
-Good evening, thank you for reaching out!
+Good evening! Yes, that's absolutely possible, and it sounds like a really fun gift 💃
 ```
 ```
-Yes, that's absolutely possible, and it sounds like a really fun gift 💃
-```
-```
-The animated dance emote is [[ISI: harga emote animasi]] and takes about [[ISI: waktu pengerjaan]].
-```
-```
-It includes [[ISI: isi paket, misal 1 revision dan file GIF siap upload]].
+The animated dance emote is [[ISI: harga emote animasi]], takes about [[ISI: waktu pengerjaan]], and includes [[ISI: isi paket, misal 1 revision dan file GIF siap upload]].
 ```
 ```
 To get started, I just need a reference of the streamer's character and the date you'd like to give the surprise.
@@ -369,6 +360,7 @@ You can send your references right here. What would you like to start with?
 ### Contoh salah
 
 - Satu pesan panjang berisi semua info sekaligus: harus dipecah jadi bubble pendek.
+- Balasan dengan 4 bubble atau lebih: gabungkan sampai maksimal 3 bubble.
 - Hanya satu strategi, atau dua strategi yang cuma beda kata: harus 2 pendekatan yang benar-benar berbeda.
 - *"Sure, add me on Discord: name#1234"*: membawa percakapan ke luar Etsy.
 - *"Leave a 5-star review and I'll send you a free emote!"*: imbalan untuk review.
