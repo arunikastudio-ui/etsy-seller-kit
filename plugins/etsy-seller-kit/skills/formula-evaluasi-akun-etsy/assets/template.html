@@ -14,6 +14,20 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,syste
 a{color:var(--acc)}h1,h2,h3{margin:0;line-height:1.15}p{margin:0}
 button,input,select{font:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.area{padding:22px;display:flex;flex-direction:column;gap:14px}
+.areagrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;align-items:start}
+.ev{display:flex;flex-direction:column;gap:14px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px}
+.evh{font-size:12px;font-weight:600;color:var(--accInk);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.chart{margin:0}.chart figcaption{font-size:12px;font-weight:600;color:var(--accInk);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}
+.chart .axis{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--mute);margin-top:2px}
+.hb{display:grid;grid-template-columns:minmax(90px,34%) 1fr auto;gap:8px;align-items:center;font-size:12px;margin-bottom:6px}
+.hb>div{height:10px;background:var(--card);border-radius:99px;overflow:hidden;border:1px solid var(--line)}.hb i{display:block;height:100%;border-radius:99px}
+.hb b{font-weight:600;white-space:nowrap}
+.kvt th{font-weight:500;color:var(--mute);width:55%}.kvt td{font-weight:600}
+.shots{display:flex;flex-wrap:wrap;gap:10px}
+.shot{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:6px;width:132px;cursor:zoom-in;display:flex;flex-direction:column;gap:4px;text-align:left;font:inherit;font-size:11px;color:var(--mute)}
+.shot img{width:100%;height:84px;object-fit:cover;object-position:top;border-radius:8px}
+#zoom{border:0;border-radius:16px;padding:12px;max-width:min(96vw,1200px);max-height:92vh;background:var(--card)}#zoom::backdrop{background:rgba(30,42,59,.6)}
 [hidden]{display:none!important}
 .wrap{max-width:1180px;margin:0 auto;padding:28px 18px 64px;display:flex;flex-direction:column;gap:26px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 24px rgba(194,65,12,.08)}
@@ -300,7 +314,7 @@ async function readSlot(id,files){
   let d=results[0]||{};
   if(s.multi&&results.length>1){const key=id==='s05'?'rows':'orders';d={...results[0],[key]:results.flatMap((r,i)=>(r[key]||[]).map(x=>id==='s05'?{...x,rank:(r.page?(r.page-1)*10:i*10)+(x.rank||0)}:x))};delete d.page}
   else if(id==='s05'&&d.page>1&&Array.isArray(d.rows))d.rows=d.rows.map(x=>({...x,rank:(d.page-1)*10+(x.rank||0)}));
-  S.data[id]=d;save();
+  S.data[id]=d;save();IDB.put(id,imgs);
  }catch(e){
   errs[id]=e?.code==='not_granted'?'Izin membaca dengan Claude belum diberikan. Coba unggah lagi dan setujui permintaannya.':e?.code==='rate_limited'?'Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.':(e?.message||'Gagal membaca. Coba screenshot yang lebih jelas.');
  }
@@ -309,10 +323,59 @@ async function readSlot(id,files){
 
 zone.addEventListener('change',e=>{const f=e.target.closest('[data-file]');if(f&&f.files.length)readSlot(f.dataset.file,[...f.files]);const m=e.target.closest('[data-man]');if(m){S.manual[m.dataset.man]=m.value;save();status()}});
 zone.addEventListener('input',e=>{const t=e.target;if(t.dataset.edit){const v=t.value.trim(),n=Number(v);S.data[t.dataset.edit][t.dataset.k]=v===''?null:(isNaN(n)?v:n);save()}else if(t.dataset.man){S.manual[t.dataset.man]=t.value;save();status();const o=document.getElementById('openRp');if(o)o.textContent=openRp();const g=document.getElementById('guar');if(g)g.textContent=guar()}});
-zone.addEventListener('click',e=>{const c=e.target.closest('[data-clear]');if(c){delete S.data[c.dataset.clear];delete thumbs[c.dataset.clear];save();renderOne(c.dataset.clear)}});
+zone.addEventListener('click',e=>{const c=e.target.closest('[data-clear]');if(c){delete S.data[c.dataset.clear];delete thumbs[c.dataset.clear];IDB.del(c.dataset.clear);save();renderOne(c.dataset.clear)}});
 zone.addEventListener('dragover',e=>{const d=e.target.closest('[data-drop]');if(d){e.preventDefault();d.classList.add('over')}});
 zone.addEventListener('dragleave',e=>{const d=e.target.closest('[data-drop]');if(d)d.classList.remove('over')});
 zone.addEventListener('drop',e=>{const d=e.target.closest('[data-drop]');if(!d)return;e.preventDefault();d.classList.remove('over');const fs=[...e.dataTransfer.files].filter(f=>f.type.startsWith('image/'));const s=ALL.find(x=>x.id===d.dataset.drop);if(fs.length)readSlot(s.id,s.multi?fs:fs.slice(0,1))});
+
+// ===== Bukti per area: screenshot, isian manual, grafik =====
+const IDB=(()=>{let p;const open=()=>p||(p=new Promise((res,rej)=>{try{const r=indexedDB.open('etsy-eval-img',1);r.onupgradeneeded=()=>r.result.createObjectStore('shots');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
+ const run=async(mode,fn)=>{const db=await open();return new Promise((res,rej)=>{const t=db.transaction('shots',mode);const q=fn(t.objectStore('shots'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)})};
+ return{put:(k,v)=>run('readwrite',s=>s.put(v,k)).catch(()=>{}),get:k=>run('readonly',s=>s.get(k)).catch(()=>null),del:k=>run('readwrite',s=>s.delete(k)).catch(()=>{})}})();
+function lineChart(pts,title,fm){
+ pts=(pts||[]).map(p=>({x:String(p.x??''),y:num(p.y)})).filter(p=>p.y!==null);
+ if(pts.length<2)return '';
+ const W=560,H=150,pl=8,pr=8,pt=12,pb=22;const ys=pts.map(p=>p.y);let mn=Math.min(...ys),mx=Math.max(...ys);if(mn===mx){mn-=1;mx+=1}
+ const X=i=>pl+i*(W-pl-pr)/(pts.length-1),Y=v=>pt+(mx-v)*(H-pt-pb)/(mx-mn);
+ const d=pts.map((p,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(p.y).toFixed(1)}`).join(' ');
+ const area=`${d} L${X(pts.length-1).toFixed(1)},${H-pb} L${X(0).toFixed(1)},${H-pb} Z`;
+ const mi=ys.indexOf(Math.max(...ys));
+ return `<figure class="chart"><figcaption>${title}</figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}" preserveAspectRatio="none" style="width:100%;height:150px"><path d="${area}" fill="var(--tint)"/><path d="${d}" fill="none" stroke="var(--hero)" stroke-width="2.5" vector-effect="non-scaling-stroke"/><circle cx="${X(mi)}" cy="${Y(ys[mi])}" r="4" fill="var(--acc)"/></svg><div class="axis"><span>${esc(pts[0].x)}</span><span>Tertinggi ${esc(fm(ys[mi]))} (${esc(pts[mi].x)})</span><span>${esc(pts[pts.length-1].x)}</span></div></figure>`}
+function bars(items,title){
+ items=items.filter(i=>i.v!==null&&i.v!==undefined&&!isNaN(i.v));if(!items.length)return '';
+ const mx=Math.max(...items.map(i=>Math.abs(i.v)))||1;
+ return `<figure class="chart"><figcaption>${title}</figcaption>${items.map(i=>`<div class="hb"><span>${esc(i.l)}</span><div><i style="width:${Math.max(2,Math.abs(i.v)/mx*100)}%;background:${i.c||'var(--hero)'}"></i></div><b>${esc(i.t)}</b></div>`).join('')}</figure>`}
+function kvTable(rows,title){rows=rows.filter(r=>r[1]!==null&&r[1]!==undefined&&r[1]!==''&&r[1]!=='–');if(!rows.length)return '';
+ return `<div><p class="evh">${title}</p><table class="mini kvt"><tbody>${rows.map(r=>`<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>`}
+function shots(ids){const out=[];for(const id of ids){const s=ALL.find(x=>x.id===id);(thumbs[id]||[]).forEach((u,i)=>out.push(`<button type="button" class="shot" data-zoom="${id}:${i}" aria-label="Perbesar screenshot ${esc(s.t)}"><img src="${u}" alt=""><span>${s.no} ${esc(s.t)}</span></button>`))}
+ return out.length?`<div><p class="evh">Screenshot yang diunggah</p><div class="shots">${out.join('')}</div></div>`:''}
+const P=v=>v===null||v===undefined?null:pctf(num(v));
+const N=v=>num(v)===null?null:fmt(num(v));
+function evidence(k,R){
+ const D=S.data,M=S.manual,s01=D.s01||{},s02=D.s02||{},s03=D.s03||{},s04=D.s04||{},s08=D.s08||{},s09=D.s09||{},s10=D.s10||{};
+ const daily=Array.isArray(s02.daily)?s02.daily:[];const dl=x=>String(x.date||'').slice(5)||'';
+ if(k==='traffic')return lineChart(daily.map(x=>({x:dl(x),y:x.visits})),'Visits per hari bulan ini',v=>fmt(Math.round(v)))+kvTable([['Visits bulan ini',N(s02.visits??s01.visits)],['Jumlah hari',String(R.days)],['Visits per hari',(num(s02.visits??s01.visits)!==null)?dec(num(s02.visits??s01.visits)/R.days):null],['Dibanding tahun lalu',P(s02.visits_yoy_pct??s01.visits_yoy_pct)],['Visits bulan lalu',N(s03.visits)],['Views (dashboard)',N(s01.views)]],'Angka dari screenshot')+shots(['s01','s02','s03']);
+ if(k==='konversi')return lineChart(daily.map(x=>({x:dl(x),y:x.conversion_pct})),'Conversion rate per hari (%)',v=>dec(v,2)+'%')+kvTable([['Orders',N(s02.orders??s01.orders)],['Visits',N(s02.visits??s01.visits)],['Conversion rate',num(s02.conversion_rate_pct)!==null?dec(num(s02.conversion_rate_pct),2)+'%':null],['Conversion dibanding tahun lalu',P(s02.conversion_yoy_pct)],['Conversion bulan lalu',num(s03.conversion_rate_pct)!==null?dec(num(s03.conversion_rate_pct),2)+'%':null]],'Angka dari screenshot')+shots(['s02']);
+ if(k==='omzet')return lineChart(daily.map(x=>({x:dl(x),y:x.revenue})),'Revenue per hari (USD)',v=>'$'+dec(v,2))+kvTable([['Orders',N(s02.orders??s01.orders)],['Orders dibanding tahun lalu',P(s02.orders_yoy_pct??s01.orders_yoy_pct)],['Revenue',num(s02.revenue??s01.revenue)!==null?'$'+dec(num(s02.revenue??s01.revenue),2):null],['Revenue dibanding tahun lalu',P(s02.revenue_yoy_pct??s01.revenue_yoy_pct)],['Revenue bulan lalu',num(s03.revenue)!==null?'$'+dec(num(s03.revenue),2):null]],'Angka dari screenshot')+shots(['s01']);
+ if(k==='order')return shots(['s07']);
+ if(k==='layanan')return kvTable([['Message response rate',num(s10.message_response_rate_pct)!==null?dec(num(s10.message_response_rate_pct),0)+'%':null],['On-time shipping',num(s10.on_time_shipping_pct)!==null?dec(num(s10.on_time_shipping_pct),0)+'%':null],['Average review rating',num(s10.average_review_rating)!==null?dec(num(s10.average_review_rating),1):null],['Case',N(s10.case_count)],['Periode',s10.period||null]],'Angka dari screenshot')+shots(['s10']);
+ if(k==='kas'){const kas=['p_current','p_pending','p_reserve'].reduce((a,x)=>a+(Number(M[x])||0),0),op=openIdr();
+  return bars([{l:'Kas',v:kas,t:'Rp'+fmt(kas),c:'var(--ok)'},{l:'Target 40%',v:op*0.4,t:'Rp'+fmt(Math.ceil(op*0.4)),c:'#D6A24A'},{l:'Order berjalan',v:op,t:'Rp'+fmt(op),c:'var(--hero)'}],'Kas dibanding order berjalan')
+   +kvTable([['Current',M.p_current!==''&&M.p_current!=null?'Rp'+fmt(Number(M.p_current)):null],['Pending',M.p_pending!==''&&M.p_pending!=null?'Rp'+fmt(Number(M.p_pending)):null],['Reserve',M.p_reserve!==''&&M.p_reserve!=null?'Rp'+fmt(Number(M.p_reserve)):'Kosong'],['Total order berjalan',M.p_open?'$'+dec(Number(M.p_open),2):null],['Kurs 1 USD','Rp'+fmt(kursV())],['Order berjalan dalam Rupiah',op?'Rp'+fmt(op):null],['Prosentase kas',guarPct()!==null?fmt(guarPct())+'%':null],['Jadwal deposit',M.p_dep||'Monthly'],['Notifikasi Update your bank',M.p_bank||'Tidak']],'Isian manual Payment account')}
+ if(k==='tren')return kvTable([['Kata kunci',s08.keyword],['Periode',s08.period],['Searches',N(s08.searches)],['Perubahan searches',P(s08.searches_change_pct)],['Pesaing',N(s08.search_results)],['Arah rata-rata 7 hari',s08.avg7_direction],['Titik terendah',s08.chart_low],['Puncak',s08.chart_peak]],'Angka dari screenshot')+shots(['s08']);
+ if(k==='seo'){const src=[['Etsy Search','etsy_search'],['Etsy marketing and SEO','etsy_marketing_seo'],['Etsy app and pages','etsy_app_pages'],['Direct and other','direct_referral'],['Social media','social_media'],['Other traffic','other_traffic']];
+  return bars(src.map(([l,f])=>({l,v:num(s04[f]),t:`${N(s04[f])??'–'} visits${num(s04[f+'_yoy_pct'])!==null?', '+pctf(num(s04[f+'_yoy_pct']),0):''}`,c:num(s04[f+'_yoy_pct'])<=-70?'var(--bad)':'var(--hero)'})),'Sumber traffic (visits dan perubahan tahunan)')
+   +kvTable([['Dari Etsy',num(s04.from_etsy_pct)!==null?s04.from_etsy_pct+'%':null],['Dari kamu (luar Etsy)',num(s04.from_you_pct)!==null?s04.from_you_pct+'%':null],['Listing terbaca',Array.isArray(D.s05?.rows)?String(D.s05.rows.length):null]],'Angka dari screenshot')+shots(['s04','s05'])}
+ if(k==='iklan'){const sd=Array.isArray(s09.daily)?s09.daily:[];const v=num(s09.views),c=num(s09.clicks);
+  return lineChart(sd.map(x=>({x:String(x.date||'').slice(5),y:x.views})),'Views iklan per hari',x=>fmt(Math.round(x)))+kvTable([['Periode',s09.period],['Views',N(s09.views)],['Clicks',N(s09.clicks)],['Click rate',v&&c!==null?dec(c/v*100,2)+'%':null],['Orders',N(s09.orders)],['Spend',num(s09.spend)!==null?'$'+dec(num(s09.spend),2):null],['ROAS',num(s09.roas)!==null?dec(num(s09.roas),2):null],['Budget harian (isian manual)',M.ads_budget?'$'+dec(Number(M.ads_budget),2):null]],'Angka dari screenshot dan isian')+shots(['s09'])}
+ return '';
+}
+async function loadShots(){for(const s of ALL){if(!S.data[s.id])continue;const b=await IDB.get(s.id);if(Array.isArray(b)&&b.length){thumbs[s.id]=b.map(x=>URL.createObjectURL(x));renderOne(s.id)}}
+ if(S.report&&!document.getElementById('p-lap').hidden)renderReport()}
+loadShots();
+document.addEventListener('click',e=>{const z=e.target.closest('[data-zoom]');if(!z)return;const [id,i]=z.dataset.zoom.split(':');const u=(thumbs[id]||[])[+i];if(!u)return;
+ let dlg=document.getElementById('zoom');if(!dlg){dlg=document.createElement('dialog');dlg.id='zoom';dlg.innerHTML='<button type="button" class="btn" data-close style="position:sticky;top:0;float:right">Tutup</button><img alt="Screenshot" style="display:block;max-width:100%;margin-top:8px">';document.body.appendChild(dlg);dlg.addEventListener('click',ev=>{if(ev.target===dlg||ev.target.closest('[data-close]'))dlg.close()})}
+ dlg.querySelector('img').src=u;dlg.showModal()});
 
 // ===== Laporan =====
 const num=v=>{if(v===null||v===undefined||v==='')return null;const n=Number(String(v).replace(/[^0-9.\-]/g,''));return isNaN(n)?null:n};
@@ -504,7 +567,7 @@ function renderReport(){
  const R=evaluate();const A=R.A;
  const head={baik:'Akun sehat',waspada:'Perlu perhatian',bahaya:'Ada masalah serius',kosong:'Data belum cukup'}[R.overall];
  const order=R.prio.filter(k=>A[k]);
- const card=k=>{const a=A[k];return `<article class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><h3 style="font-size:16px">${a.t}</h3>${pill(a.st)}</div><b style="font-size:18px">${a.val}</b><ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mute)">${a.n.map(x=>`<li>${x}</li>`).join('')}</ul>${a.exp?'<p style="font-size:11px;color:var(--accInk)">Data berdasarkan studi kasus, tidak ada di aturan Etsy.</p>':''}${k==='order'&&a.rows.length?`<details open><summary>Lihat ${a.rows.length} order</summary><div class="scroll"><table class="mini"><thead><tr><th scope="col">Order</th><th scope="col">Produk</th><th scope="col">Jenis</th><th scope="col">Status</th><th scope="col">Arahan</th></tr></thead><tbody>${a.rows.map(r=>`<tr><td>${esc(r.no)}</td><td>${esc(String(r.prod||'').slice(0,40))}</td><td>${r.jenis}</td><td><b>${esc(r.s)}</b><br><span style="color:var(--mute)">${esc(r.why)}</span></td><td>${esc(r.todo)}</td></tr>`).join('')}</tbody></table></div></details>`:''}${k==='iklan'&&a.rows.length?`<details open><summary>Saran per listing iklan</summary><div class="scroll"><table class="mini"><thead><tr><th scope="col">Listing</th><th scope="col">Strategi</th><th scope="col">Click rate</th><th scope="col">Order</th><th scope="col">Spend</th><th scope="col">Saran</th></tr></thead><tbody>${a.rows.map(r=>`<tr><td>${esc(String(r.title||'').slice(0,40))}</td><td>${esc(r.strategy||'–')}</td><td>${r.r!==null?dec(r.r,2)+'%':'–'}</td><td>${r.o}</td><td>${r.sp?'$'+dec(r.sp,2):'–'}</td><td><b>${esc(r.act)}</b><br><span style="color:var(--mute)">${r.why}</span></td></tr>`).join('')}</tbody></table></div></details>`:''}</article>`};
+ const card=k=>{const a=A[k];const ev=evidence(k,R);return `<article class="card area"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><h3 style="font-size:18px">${a.t}</h3>${pill(a.st)}</div><div class="areagrid"><div class="resu" style="display:flex;flex-direction:column;gap:10px"><p class="evh">Hasil</p><b style="font-size:18px">${a.val}</b><ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mute)">${a.n.map(x=>`<li>${x}</li>`).join('')}</ul>${a.exp?'<p style="font-size:11px;color:var(--accInk)">Data berdasarkan studi kasus, tidak ada di aturan Etsy.</p>':''}</div>${ev?`<div class="ev">${ev}</div>`:''}</div>${k==='order'&&a.rows.length?`<details open><summary>Lihat ${a.rows.length} order</summary><div class="scroll"><table class="mini"><thead><tr><th scope="col">Order</th><th scope="col">Produk</th><th scope="col">Jenis</th><th scope="col">Status</th><th scope="col">Arahan</th></tr></thead><tbody>${a.rows.map(r=>`<tr><td>${esc(r.no)}</td><td>${esc(String(r.prod||'').slice(0,40))}</td><td>${r.jenis}</td><td><b>${esc(r.s)}</b><br><span style="color:var(--mute)">${esc(r.why)}</span></td><td>${esc(r.todo)}</td></tr>`).join('')}</tbody></table></div></details>`:''}${k==='iklan'&&a.rows.length?`<details open><summary>Saran per listing iklan</summary><div class="scroll"><table class="mini"><thead><tr><th scope="col">Listing</th><th scope="col">Strategi</th><th scope="col">Click rate</th><th scope="col">Order</th><th scope="col">Spend</th><th scope="col">Saran</th></tr></thead><tbody>${a.rows.map(r=>`<tr><td>${esc(String(r.title||'').slice(0,40))}</td><td>${esc(r.strategy||'–')}</td><td>${r.r!==null?dec(r.r,2)+'%':'–'}</td><td>${r.o}</td><td>${r.sp?'$'+dec(r.sp,2):'–'}</td><td><b>${esc(r.act)}</b><br><span style="color:var(--mute)">${r.why}</span></td></tr>`).join('')}</tbody></table></div></details>`:''}</article>`};
  const T0=today();const seo=A.seo;
  const cal=[];
  if(seo.cand.length)cal.push(`<li><b>Hari ini:</b> update judul ${Math.min(10,seo.cand.length)} listing kandidat (maksimal 10 per hari).</li><li><b>${tgl(new Date(T0.getTime()+4*DAY))}:</b> cek listing yang judulnya diubah. Kalau masih tanpa views, ganti judulnya lagi. Kalau sudah ada views, pertahankan.</li>`);
@@ -516,8 +579,8 @@ function renderReport(){
  <p>${R.newShop?`Toko dihitung sebagai toko baru (${R.newWhy}), jadi SEO diprioritaskan.`:'Toko lama: order, layanan, kas, dan rekening dicek lebih dulu, SEO paling akhir.'}</p>
  ${R.finds.length?`<ol style="margin:14px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:4px;font-weight:500">${R.finds.slice(0,3).map(k=>`<li>${A[k].t}: ${A[k].val}</li>`).join('')}</ol>`:`<p style="margin-top:12px;font-weight:600">${R.overall==='kosong'?'Lengkapi data wajib dulu supaya hasilnya bisa dinilai.':'Tidak ada area yang berstatus waspada atau bahaya.'}</p>`}</section>
  ${R.missing.length?`<p class="res err" role="note">Data wajib yang belum ada: ${R.missing.map(esc).join(', ')}. Bagian terkait ditandai "Data belum ada".</p>`:''}
- <section style="display:flex;flex-direction:column;gap:14px"><div class="head"><h2 style="font-size:22px">Hasil per area</h2><p class="where">Urut sesuai prioritas perbaikan.</p></div>
- <div class="grid">${order.map(card).join('')}</div></section>
+ <section style="display:flex;flex-direction:column;gap:14px"><div class="head"><h2 style="font-size:22px">Hasil per area</h2><p class="where">Urut sesuai prioritas perbaikan. Setiap area berisi hasil, lalu data yang dipakai: grafik, isian manual, dan screenshot yang diunggah. Klik screenshot untuk memperbesar.</p></div>
+ <div style="display:flex;flex-direction:column;gap:16px">${order.map(card).join('')}</div></section>
  <section class="card" style="padding:24px;display:flex;flex-direction:column;gap:12px"><h2 style="font-size:22px">Perbaikan SEO</h2>
  <p style="background:var(--badBg);color:var(--bad);border:1px solid var(--bad);border-radius:14px;padding:12px 16px;font-size:14px"><b>Ketentuan:</b> listing ranking 1 sampai 10 dan listing yang ada sales-nya tidak diubah. Judul: 5 sampai 10 listing per hari, ganti lagi setelah 4 hari kalau masih tanpa views. Tag: hanya kalau traffic turun 75% atau lebih, maksimal 5 listing per hari, 1 listing 1x sebulan.</p>
  ${seo.cand.length?`<div class="scroll"><table class="mini"><thead><tr><th scope="col">Ranking</th><th scope="col">Judul sekarang</th><th scope="col">Views per hari</th><th scope="col"></th></tr></thead><tbody>${seo.cand.slice(0,10).map(r=>`<tr><td>${esc(r.rank)}</td><td>${esc(r.title)}</td><td>${dec((num(r.views)||0)/R.days,2)}</td><td><button class="btn" type="button" data-seofix="${esc(r.title)}">Perbaiki di tab SEO</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="where">Belum ada kandidat update judul.</p>'}
