@@ -28,6 +28,26 @@ button,input,select{font:inherit}button{cursor:pointer}
 .shot{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:6px;width:132px;cursor:zoom-in;display:flex;flex-direction:column;gap:4px;text-align:left;font:inherit;font-size:11px;color:var(--mute)}
 .shot img{width:100%;height:84px;object-fit:cover;object-position:top;border-radius:8px}
 #zoom{border:0;border-radius:16px;padding:12px;max-width:min(96vw,1200px);max-height:92vh;background:var(--card)}#zoom::backdrop{background:rgba(30,42,59,.6)}
+@media print{
+@page{size:A4;margin:12mm}
+html,body{background:#fff!important}
+body{font-size:12px}
+nav,.tabs,.btn,.acts,button:not(.shot),#zoom,#p-upload,#p-seo,#p-cs,#p-think{display:none!important}
+.wrap,main{padding:0!important;max-width:none!important}
+.card{box-shadow:none!important}
+.hero{break-inside:avoid}
+.area{break-inside:avoid;padding:14px!important}
+#lap>details{display:none!important}
+#lap>section.card{break-inside:avoid}
+.area>div:first-child,h2,h3,.evh,figcaption{break-after:avoid}
+.resu,.chart,.kvt,.shots,.hb,tr,.shot,.princ,.step,.res,.head{break-inside:avoid}
+.ev>div,.ev>figure{break-inside:avoid}
+.ev{background:#fff!important}
+.areagrid{grid-template-columns:1fr 1fr!important;gap:14px!important}
+.shot{width:110px;display:flex!important}
+details>summary{list-style:none}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 [hidden]{display:none!important}
 .wrap{max-width:1180px;margin:0 auto;padding:28px 18px 64px;display:flex;flex-direction:column;gap:26px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 24px rgba(194,65,12,.08)}
@@ -575,6 +595,7 @@ function renderReport(){
  const sd=toDate(S.data.s09?.start_date);if(sd&&Math.round((T0-sd)/DAY)+1<8)cal.push(`<li><b>${tgl(new Date(sd.getTime()+7*DAY))}:</b> evaluasi iklan hari ke-8.</li>`);
  cal.push(`<li><b>${tgl(new Date(T0.getTime()+7*DAY))}:</b> evaluasi ulang akun dengan screenshot baru.</li>`);
  el.innerHTML=`
+ <div style="display:flex;justify-content:flex-end"><button class="btn" type="button" data-print>Simpan sebagai PDF</button></div>
  <section class="hero" style="padding:32px 36px"><p class="eyebrow">Laporan evaluasi, ${tgl(new Date(R.at))}</p><h1 style="font-size:clamp(28px,4.5vw,40px)">${head}</h1>
  <p>${R.newShop?`Toko dihitung sebagai toko baru (${R.newWhy}), jadi SEO diprioritaskan.`:'Toko lama: order, layanan, kas, dan rekening dicek lebih dulu, SEO paling akhir.'}</p>
  ${R.finds.length?`<ol style="margin:14px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:4px;font-weight:500">${R.finds.slice(0,3).map(k=>`<li>${A[k].t}: ${A[k].val}</li>`).join('')}</ol>`:`<p style="margin-top:12px;font-weight:600">${R.overall==='kosong'?'Lengkapi data wajib dulu supaya hasilnya bisa dinilai.':'Tidak ada area yang berstatus waspada atau bahaya.'}</p>`}</section>
@@ -596,9 +617,13 @@ enableLap();
 document.getElementById('go').addEventListener('click',()=>{S.report=new Date().toISOString();save();renderReport();goTab('p-lap')});
 document.addEventListener('click',async e=>{
  const g=e.target.closest('[data-goto]');if(g){goTab(g.dataset.goto);return}
+ if(e.target.closest('[data-print]')){try{window.print()}catch(err){}return}
  const f=e.target.closest('[data-seofix]');if(f){const ta=document.querySelector('[data-in="seo_prod"]');if(ta){ta.value=`Perbaiki judul listing ini (ranking 11 ke atas, tanpa sales, views rendah): ${f.dataset.seofix}`;ta.dispatchEvent(new Event('input'))}goTab('p-seo');return}
  if(e.target.id==='copy'){try{await navigator.clipboard.writeText(document.getElementById('dump').textContent);e.target.textContent='Tersalin'}catch(err){e.target.textContent='Gagal menyalin'}}
 });
+
+window.addEventListener('beforeprint',()=>{document.querySelectorAll('#lap details').forEach(d=>{d.dataset.wasOpen=d.open?'1':'';d.open=true})});
+window.addEventListener('afterprint',()=>{document.querySelectorAll('#lap details').forEach(d=>{if(!d.dataset.wasOpen)d.open=false})});
 renderReport();
 
 lapTab.addEventListener('click',()=>{if(S.report)renderReport()});
