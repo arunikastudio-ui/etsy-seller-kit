@@ -28,6 +28,7 @@ button,input,select{font:inherit}button{cursor:pointer}
 .shot{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:6px;width:132px;cursor:zoom-in;display:flex;flex-direction:column;gap:4px;text-align:left;font:inherit;font-size:11px;color:var(--mute)}
 .shot img{width:100%;height:84px;object-fit:cover;object-position:top;border-radius:8px}
 #zoom{border:0;border-radius:16px;padding:12px;max-width:min(96vw,1200px);max-height:92vh;background:var(--card)}#zoom::backdrop{background:rgba(30,42,59,.6)}
+.lampf{margin:0;display:flex;flex-direction:column;gap:6px}.lampf figcaption{font-size:13px;color:var(--mute)}.lampf img{width:100%;border:1px solid var(--line);border-radius:12px;display:block}
 @media print{
 @page{size:A4;margin:12mm}
 html,body{background:#fff!important}
@@ -39,6 +40,8 @@ nav,.tabs,.btn,.acts,button:not(.shot),#zoom,#p-upload,#p-seo,#p-cs,#p-think{dis
 .area{break-inside:avoid;padding:14px!important}
 #lap>details{display:none!important}
 #lap>section.card{break-inside:avoid}
+#lap>section.lamp{break-inside:auto;break-before:page}
+.lampf{break-inside:avoid;display:block!important}.lampf img{width:100%!important;height:auto;max-height:230mm;object-fit:contain}
 .area>div:first-child,h2,h3,.evh,figcaption{break-after:avoid}
 .resu,.chart,.kvt,.shots,.hb,tr,.shot,.princ,.step,.res,.head{break-inside:avoid}
 .ev>div,.ev>figure{break-inside:avoid}
@@ -349,9 +352,19 @@ zone.addEventListener('dragleave',e=>{const d=e.target.closest('[data-drop]');if
 zone.addEventListener('drop',e=>{const d=e.target.closest('[data-drop]');if(!d)return;e.preventDefault();d.classList.remove('over');const fs=[...e.dataTransfer.files].filter(f=>f.type.startsWith('image/'));const s=ALL.find(x=>x.id===d.dataset.drop);if(fs.length)readSlot(s.id,s.multi?fs:fs.slice(0,1))});
 
 // ===== Bukti per area: screenshot, isian manual, grafik =====
-const IDB=(()=>{let p;const open=()=>p||(p=new Promise((res,rej)=>{try{const r=indexedDB.open('etsy-eval-img',1);r.onupgradeneeded=()=>r.result.createObjectStore('shots');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
+const IDB0=(()=>{let p;const open=()=>p||(p=new Promise((res,rej)=>{try{const r=indexedDB.open('etsy-eval-img',1);r.onupgradeneeded=()=>r.result.createObjectStore('shots');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
  const run=async(mode,fn)=>{const db=await open();return new Promise((res,rej)=>{const t=db.transaction('shots',mode);const q=fn(t.objectStore('shots'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)})};
- return{put:(k,v)=>run('readwrite',s=>s.put(v,k)).catch(()=>{}),get:k=>run('readonly',s=>s.get(k)).catch(()=>null),del:k=>run('readwrite',s=>s.delete(k)).catch(()=>{})}})();
+ return{put:(k,v)=>run('readwrite',s=>s.put(v,k)),get:k=>run('readonly',s=>s.get(k)),del:k=>run('readwrite',s=>s.delete(k)).catch(()=>{})}})();
+const shrinkUrl=async b=>{try{const bm=await createImageBitmap(b);const sc=Math.min(1,1100/bm.width);const c=document.createElement('canvas');c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return c.toDataURL('image/jpeg',0.72)}catch(e){return null}};
+const LSK=k=>'etsy-eval-img-'+k;
+const IDB={
+ async put(k,blobs){let ok=false;try{await IDB0.put(k,blobs);ok=true}catch(e){}
+  try{localStorage.removeItem(LSK(k))}catch(e){}
+  if(!ok){try{const urls=(await Promise.all(blobs.map(shrinkUrl))).filter(Boolean);localStorage.setItem(LSK(k),JSON.stringify(urls))}catch(e){}}},
+ async get(k){try{const b=await IDB0.get(k);if(Array.isArray(b)&&b.length)return b.map(x=>URL.createObjectURL(x))}catch(e){}
+  try{const u=JSON.parse(localStorage.getItem(LSK(k))||'null');if(Array.isArray(u)&&u.length)return u}catch(e){}return null},
+ async del(k){try{await IDB0.del(k)}catch(e){}try{localStorage.removeItem(LSK(k))}catch(e){}}
+};
 function lineChart(pts,title,fm){
  pts=(pts||[]).map(p=>({x:String(p.x??''),y:num(p.y)})).filter(p=>p.y!==null);
  if(pts.length<2)return '';
@@ -390,7 +403,7 @@ function evidence(k,R){
   return lineChart(sd.map(x=>({x:String(x.date||'').slice(5),y:x.views})),'Views iklan per hari',x=>fmt(Math.round(x)))+kvTable([['Periode',s09.period],['Views',N(s09.views)],['Clicks',N(s09.clicks)],['Click rate',v&&c!==null?dec(c/v*100,2)+'%':null],['Orders',N(s09.orders)],['Spend',num(s09.spend)!==null?'$'+dec(num(s09.spend),2):null],['ROAS',num(s09.roas)!==null?dec(num(s09.roas),2):null],['Budget harian (isian manual)',M.ads_budget?'$'+dec(Number(M.ads_budget),2):null]],'Angka dari screenshot dan isian')+shots(['s09'])}
  return '';
 }
-async function loadShots(){for(const s of ALL){if(!S.data[s.id])continue;const b=await IDB.get(s.id);if(Array.isArray(b)&&b.length){thumbs[s.id]=b.map(x=>URL.createObjectURL(x));renderOne(s.id)}}
+async function loadShots(){for(const s of ALL){if(!S.data[s.id])continue;const u=await IDB.get(s.id);if(Array.isArray(u)&&u.length){thumbs[s.id]=u;renderOne(s.id)}}
  if(S.report&&!document.getElementById('p-lap').hidden)renderReport()}
 loadShots();
 document.addEventListener('click',e=>{const z=e.target.closest('[data-zoom]');if(!z)return;const [id,i]=z.dataset.zoom.split(':');const u=(thumbs[id]||[])[+i];if(!u)return;
@@ -607,6 +620,9 @@ function renderReport(){
  ${seo.cand.length?`<div class="scroll"><table class="mini"><thead><tr><th scope="col">Ranking</th><th scope="col">Judul sekarang</th><th scope="col">Views per hari</th><th scope="col"></th></tr></thead><tbody>${seo.cand.slice(0,10).map(r=>`<tr><td>${esc(r.rank)}</td><td>${esc(r.title)}</td><td>${dec((num(r.views)||0)/R.days,2)}</td><td><button class="btn" type="button" data-seofix="${esc(r.title)}">Perbaiki di tab SEO</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="where">Belum ada kandidat update judul.</p>'}
  </section>
  <section class="card" style="padding:24px;display:flex;flex-direction:column;gap:10px"><h2 style="font-size:22px">Kalender aksi</h2><ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px">${cal.join('')}</ul></section>
+ ${(()=>{const items=[];for(const s of ALL)(thumbs[s.id]||[]).forEach((u,i,arr)=>items.push(`<figure class="lampf"><figcaption><b>${s.no} ${esc(s.t)}</b>${arr.length>1?` (gambar ${i+1} dari ${arr.length})`:''}</figcaption><img src="${u}" alt="Screenshot ${esc(s.t)}"></figure>`));
+  const need=ALL.filter(s=>S.data[s.id]&&!(thumbs[s.id]||[]).length).map(s=>s.no+' '+s.t);
+  return `<section class="card lamp" style="padding:24px;display:flex;flex-direction:column;gap:14px"><h2 style="font-size:22px">Lampiran screenshot</h2><p class="where">Screenshot asli yang diunggah di Review akun, untuk dicocokkan dengan angka di laporan.</p>${need.length?`<p class="res err" role="note">Screenshot belum tersimpan untuk: ${need.map(esc).join(', ')}. Unggah ulang di tab Review akun supaya ikut tampil di laporan dan PDF.</p>`:''}${items.join('')||'<p class="where">Belum ada screenshot tersimpan.</p>'}</section>`})()}
  <details class="card" style="padding:20px 24px"><summary style="font-size:14px">Data mentah yang dipakai</summary><pre id="dump" style="margin:12px 0 0;max-height:420px;overflow:auto;font-size:12px;background:var(--tint);padding:12px;border-radius:12px;white-space:pre-wrap"></pre><div class="acts" style="margin-top:10px"><button class="btn" id="copy" type="button">Salin data</button></div></details>`;
  document.getElementById('dump').textContent=JSON.stringify({kurs_rp_per_usd:kursV()||null,order_berjalan_usd:Number(S.manual.p_open)||null,order_berjalan_rp:Math.round(openIdr())||null,prosentase_kas_pct:guarPct(),screenshot:S.data,manual:S.manual},null,2);
 }
