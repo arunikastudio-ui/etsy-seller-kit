@@ -29,11 +29,15 @@ button,input,select{font:inherit}button{cursor:pointer}
 .shot img{width:100%;height:84px;object-fit:cover;object-position:top;border-radius:8px}
 #zoom{border:0;border-radius:16px;padding:12px;max-width:min(96vw,1200px);max-height:92vh;background:var(--card)}#zoom::backdrop{background:rgba(30,42,59,.6)}
 .lampf{margin:0;display:flex;flex-direction:column;gap:6px}.lampf figcaption{font-size:13px;color:var(--mute)}.lampf img{width:100%;border:1px solid var(--line);border-radius:12px;display:block}
+.bigshots{display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--line);padding-top:14px}
+.bigshot{margin:0;display:flex;flex-direction:column;gap:6px}.bigshot figcaption{font-size:13px;color:var(--mute)}
+.bigbtn{border:1px solid var(--line);border-radius:12px;padding:0;background:var(--card);cursor:zoom-in;display:block;width:100%;overflow:hidden}
+.bigbtn img{display:block;width:100%;height:auto}
 @media print{
 @page{size:A4;margin:12mm}
 html,body{background:#fff!important}
 body{font-size:12px}
-nav,.tabs,.btn,.acts,button:not(.shot),#zoom,#p-upload,#p-seo,#p-cs,#p-think{display:none!important}
+nav,.tabs,.btn,.acts,button:not(.shot):not(.bigbtn),#zoom,#p-upload,#p-seo,#p-cs,#p-think{display:none!important}
 .wrap,main{padding:0!important;max-width:none!important}
 .card{box-shadow:none!important}
 .hero{break-inside:avoid}
@@ -41,7 +45,8 @@ nav,.tabs,.btn,.acts,button:not(.shot),#zoom,#p-upload,#p-seo,#p-cs,#p-think{dis
 #lap>details{display:none!important}
 #lap>section.card{break-inside:avoid}
 #lap>section.lamp{break-inside:auto;break-before:page}
-.lampf{break-inside:avoid;display:block!important}.lampf img{width:100%!important;height:auto;max-height:230mm;object-fit:contain}
+.lampf{break-inside:avoid;display:block!important}
+.area{break-inside:auto!important}.areagrid{break-inside:avoid}.bigshot{break-inside:avoid}.bigshots{break-before:auto}.bigbtn{display:block!important;border:1px solid #eee}.bigbtn img{max-height:225mm;object-fit:contain}.lampf img{width:100%!important;height:auto;max-height:230mm;object-fit:contain}
 .area>div:first-child,h2,h3,.evh,figcaption{break-after:avoid}
 .resu,.chart,.kvt,.shots,.hb,tr,.shot,.princ,.step,.res,.head{break-inside:avoid}
 .ev>div,.ev>figure{break-inside:avoid}
@@ -380,7 +385,11 @@ function bars(items,title){
  return `<figure class="chart"><figcaption>${title}</figcaption>${items.map(i=>`<div class="hb"><span>${esc(i.l)}</span><div><i style="width:${Math.max(2,Math.abs(i.v)/mx*100)}%;background:${i.c||'var(--hero)'}"></i></div><b>${esc(i.t)}</b></div>`).join('')}</figure>`}
 function kvTable(rows,title){rows=rows.filter(r=>r[1]!==null&&r[1]!==undefined&&r[1]!==''&&r[1]!=='–');if(!rows.length)return '';
  return `<div><p class="evh">${title}</p><table class="mini kvt"><tbody>${rows.map(r=>`<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>`}
-function shots(ids){const out=[];for(const id of ids){const s=ALL.find(x=>x.id===id);(thumbs[id]||[]).forEach((u,i)=>out.push(`<button type="button" class="shot" data-zoom="${id}:${i}" aria-label="Perbesar screenshot ${esc(s.t)}"><img src="${u}" alt=""><span>${s.no} ${esc(s.t)}</span></button>`))}
+let NOSHOT=false;
+const SHOT_IDS={traffic:['s01','s02','s03'],konversi:['s02'],omzet:['s01'],order:['s07'],layanan:['s10'],tren:['s08'],seo:['s04','s05'],iklan:['s09']};
+function bigShots(k){const out=[];for(const id of (SHOT_IDS[k]||[])){const s=ALL.find(x=>x.id===id);const arr=thumbs[id]||[];arr.forEach((u,i)=>out.push(`<figure class="bigshot"><figcaption><b>${s.no} ${esc(s.t)}</b>${arr.length>1?` (gambar ${i+1} dari ${arr.length})`:''}</figcaption><button type="button" class="bigbtn" data-zoom="${id}:${i}" aria-label="Perbesar screenshot ${esc(s.t)}"><img src="${u}" alt="Screenshot ${esc(s.t)}"></button></figure>`))}
+ return out.length?`<div class="bigshots"><p class="evh">Screenshot yang diunggah</p>${out.join('')}</div>`:''}
+function shots(ids){if(NOSHOT)return '';const out=[];for(const id of ids){const s=ALL.find(x=>x.id===id);(thumbs[id]||[]).forEach((u,i)=>out.push(`<button type="button" class="shot" data-zoom="${id}:${i}" aria-label="Perbesar screenshot ${esc(s.t)}"><img src="${u}" alt=""><span>${s.no} ${esc(s.t)}</span></button>`))}
  return out.length?`<div><p class="evh">Screenshot yang diunggah</p><div class="shots">${out.join('')}</div></div>`:''}
 const P=v=>v===null||v===undefined?null:pctf(num(v));
 const N=v=>num(v)===null?null:fmt(num(v));
@@ -600,7 +609,7 @@ function renderReport(){
  const R=evaluate();const A=R.A;
  const head={baik:'Akun sehat',waspada:'Perlu perhatian',bahaya:'Ada masalah serius',kosong:'Data belum cukup'}[R.overall];
  const order=R.prio.filter(k=>A[k]);
- const card=k=>{const a=A[k];const ev=evidence(k,R);return `<article class="card area"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><h3 style="font-size:18px">${a.t}</h3>${pill(a.st)}</div><div class="areagrid"><div class="resu" style="display:flex;flex-direction:column;gap:10px"><p class="evh">Hasil</p><b style="font-size:18px">${a.val}</b><ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mute)">${a.n.map(x=>`<li>${x}</li>`).join('')}</ul>${a.exp?'<p style="font-size:11px;color:var(--accInk)">Data berdasarkan studi kasus, tidak ada di aturan Etsy.</p>':''}</div>${ev?`<div class="ev">${ev}</div>`:''}</div>${k==='order'&&a.rows.length?`<details open><summary>Lihat ${a.rows.length} order</summary><div class="scroll"><table class="mini"><thead><tr><th scope="col">Order</th><th scope="col">Produk</th><th scope="col">Jenis</th><th scope="col">Status</th><th scope="col">Arahan</th></tr></thead><tbody>${a.rows.map(r=>`<tr><td>${esc(r.no)}</td><td>${esc(String(r.prod||'').slice(0,40))}</td><td>${r.jenis}</td><td><b>${esc(r.s)}</b><br><span style="color:var(--mute)">${esc(r.why)}</span></td><td>${esc(r.todo)}</td></tr>`).join('')}</tbody></table></div></details>`:''}${k==='iklan'&&a.rows.length?`<details open><summary>Saran per listing iklan</summary><div class="scroll"><table class="mini"><thead><tr><th scope="col">Listing</th><th scope="col">Strategi</th><th scope="col">Click rate</th><th scope="col">Order</th><th scope="col">Spend</th><th scope="col">Saran</th></tr></thead><tbody>${a.rows.map(r=>`<tr><td>${esc(String(r.title||'').slice(0,40))}</td><td>${esc(r.strategy||'–')}</td><td>${r.r!==null?dec(r.r,2)+'%':'–'}</td><td>${r.o}</td><td>${r.sp?'$'+dec(r.sp,2):'–'}</td><td><b>${esc(r.act)}</b><br><span style="color:var(--mute)">${r.why}</span></td></tr>`).join('')}</tbody></table></div></details>`:''}</article>`};
+ const card=k=>{const a=A[k];NOSHOT=true;const ev=evidence(k,R);NOSHOT=false;const big=bigShots(k);return `<article class="card area"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><h3 style="font-size:18px">${a.t}</h3>${pill(a.st)}</div><div class="areagrid"><div class="resu" style="display:flex;flex-direction:column;gap:10px"><p class="evh">Hasil</p><b style="font-size:18px">${a.val}</b><ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mute)">${a.n.map(x=>`<li>${x}</li>`).join('')}</ul>${a.exp?'<p style="font-size:11px;color:var(--accInk)">Data berdasarkan studi kasus, tidak ada di aturan Etsy.</p>':''}</div>${ev?`<div class="ev">${ev}</div>`:''}</div>${big}${k==='order'&&a.rows.length?`<details open><summary>Lihat ${a.rows.length} order</summary><div class="scroll"><table class="mini"><thead><tr><th scope="col">Order</th><th scope="col">Produk</th><th scope="col">Jenis</th><th scope="col">Status</th><th scope="col">Arahan</th></tr></thead><tbody>${a.rows.map(r=>`<tr><td>${esc(r.no)}</td><td>${esc(String(r.prod||'').slice(0,40))}</td><td>${r.jenis}</td><td><b>${esc(r.s)}</b><br><span style="color:var(--mute)">${esc(r.why)}</span></td><td>${esc(r.todo)}</td></tr>`).join('')}</tbody></table></div></details>`:''}${k==='iklan'&&a.rows.length?`<details open><summary>Saran per listing iklan</summary><div class="scroll"><table class="mini"><thead><tr><th scope="col">Listing</th><th scope="col">Strategi</th><th scope="col">Click rate</th><th scope="col">Order</th><th scope="col">Spend</th><th scope="col">Saran</th></tr></thead><tbody>${a.rows.map(r=>`<tr><td>${esc(String(r.title||'').slice(0,40))}</td><td>${esc(r.strategy||'–')}</td><td>${r.r!==null?dec(r.r,2)+'%':'–'}</td><td>${r.o}</td><td>${r.sp?'$'+dec(r.sp,2):'–'}</td><td><b>${esc(r.act)}</b><br><span style="color:var(--mute)">${r.why}</span></td></tr>`).join('')}</tbody></table></div></details>`:''}</article>`};
  const T0=today();const seo=A.seo;
  const cal=[];
  if(seo.cand.length)cal.push(`<li><b>Hari ini:</b> update judul ${Math.min(10,seo.cand.length)} listing kandidat (maksimal 10 per hari).</li><li><b>${tgl(new Date(T0.getTime()+4*DAY))}:</b> cek listing yang judulnya diubah. Kalau masih tanpa views, ganti judulnya lagi. Kalau sudah ada views, pertahankan.</li>`);
@@ -620,9 +629,8 @@ function renderReport(){
  ${seo.cand.length?`<div class="scroll"><table class="mini"><thead><tr><th scope="col">Ranking</th><th scope="col">Judul sekarang</th><th scope="col">Views per hari</th><th scope="col"></th></tr></thead><tbody>${seo.cand.slice(0,10).map(r=>`<tr><td>${esc(r.rank)}</td><td>${esc(r.title)}</td><td>${dec((num(r.views)||0)/R.days,2)}</td><td><button class="btn" type="button" data-seofix="${esc(r.title)}">Perbaiki di tab SEO</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="where">Belum ada kandidat update judul.</p>'}
  </section>
  <section class="card" style="padding:24px;display:flex;flex-direction:column;gap:10px"><h2 style="font-size:22px">Kalender aksi</h2><ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px">${cal.join('')}</ul></section>
- ${(()=>{const items=[];for(const s of ALL)(thumbs[s.id]||[]).forEach((u,i,arr)=>items.push(`<figure class="lampf"><figcaption><b>${s.no} ${esc(s.t)}</b>${arr.length>1?` (gambar ${i+1} dari ${arr.length})`:''}</figcaption><img src="${u}" alt="Screenshot ${esc(s.t)}"></figure>`));
-  const need=ALL.filter(s=>S.data[s.id]&&!(thumbs[s.id]||[]).length).map(s=>s.no+' '+s.t);
-  return `<section class="card lamp" style="padding:24px;display:flex;flex-direction:column;gap:14px"><h2 style="font-size:22px">Lampiran screenshot</h2><p class="where">Screenshot asli yang diunggah di Review akun, untuk dicocokkan dengan angka di laporan.</p>${need.length?`<p class="res err" role="note">Screenshot belum tersimpan untuk: ${need.map(esc).join(', ')}. Unggah ulang di tab Review akun supaya ikut tampil di laporan dan PDF.</p>`:''}${items.join('')||'<p class="where">Belum ada screenshot tersimpan.</p>'}</section>`})()}
+ ${(()=>{const need=ALL.filter(s=>S.data[s.id]&&!(thumbs[s.id]||[]).length).map(s=>s.no+' '+s.t);
+  return need.length?`<p class="res err" role="note">Screenshot belum tersimpan untuk: ${need.map(esc).join(', ')}. Unggah ulang di tab Review akun supaya ikut tampil di laporan dan PDF.</p>`:''})()}
  <details class="card" style="padding:20px 24px"><summary style="font-size:14px">Data mentah yang dipakai</summary><pre id="dump" style="margin:12px 0 0;max-height:420px;overflow:auto;font-size:12px;background:var(--tint);padding:12px;border-radius:12px;white-space:pre-wrap"></pre><div class="acts" style="margin-top:10px"><button class="btn" id="copy" type="button">Salin data</button></div></details>`;
  document.getElementById('dump').textContent=JSON.stringify({kurs_rp_per_usd:kursV()||null,order_berjalan_usd:Number(S.manual.p_open)||null,order_berjalan_rp:Math.round(openIdr())||null,prosentase_kas_pct:guarPct(),screenshot:S.data,manual:S.manual},null,2);
 }

@@ -108,6 +108,7 @@ Kalau Anda memperbaiki judul listing yang sudah laris, ubah sesedikit mungkin, l
 
 ## Catatan versi
 
+- **2.5.6**: screenshot di setiap area Laporan tampil besar selebar kartu, tanpa terpotong, dan ikut besar di PDF. Lampiran terpisah diganti peringatan screenshot yang perlu diunggah ulang.
 - **2.5.5**: Laporan punya bagian Lampiran screenshot berisi foto asli yang diunggah, ukuran besar, dan ikut tercetak di PDF. Penyimpanan screenshot lebih andal (cadangan di penyimpanan browser), dan laporan memberi tahu screenshot mana yang perlu diunggah ulang.
 - **2.5.4**: Laporan rapi saat dicetak atau disimpan sebagai PDF: kartu tidak terpotong di tengah halaman, menu dan tombol disembunyikan, tabel order dan iklan otomatis terbuka. Ada tombol Simpan sebagai PDF.
 - **2.5.3**: setiap area di Laporan kini menampilkan data yang dipakai: grafik harian, isian manual, dan screenshot yang diunggah (bisa diperbesar). Screenshot disimpan di browser pengguna.
